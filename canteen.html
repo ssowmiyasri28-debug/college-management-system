@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canteen - College Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>College Management System</h1>
+            </div>
+            <div class="user-info">
+                <span>Welcome, Student</span>
+                <button class="btn-secondary" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="sidebar">
+            <ul class="nav-menu">
+                <li><a href="index.html" class="menu-item"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="digital-id.html" class="menu-item"><i class="fas fa-id-card"></i> Digital ID</a></li>
+                <li><a href="assignments.html" class="menu-item"><i class="fas fa-tasks"></i> Assignments</a></li>
+                <li><a href="fee-payment.html" class="menu-item"><i class="fas fa-money-bill-wave"></i> Fee Payment</a></li>
+                <li><a href="internships.html" class="menu-item"><i class="fas fa-briefcase"></i> Internships</a></li>
+                <li><a href="certificates.html" class="menu-item"><i class="fas fa-certificate"></i> Certificates</a></li>
+                <li><a href="events.html" class="menu-item"><i class="fas fa-calendar-alt"></i> Events</a></li>
+                <li><a href="canteen.html" class="menu-item active"><i class="fas fa-utensils"></i> Canteen</a></li>
+                <li><a href="notice-board.html" class="menu-item"><i class="fas fa-bullhorn"></i> Notice Board</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <section id="canteenSection" class="content-section active">
+                <h2><i class="fas fa-utensils"></i> Campus Canteen & Dining Services</h2>
+                
+                <div class="card">
+                    <h3><i class="fas fa-concierge-bell"></i> Today's Special Menu</h3>
+                    <div class="menu-categories">
+                        <button class="btn-secondary active" onclick="filterMenu('all')">All Items</button>
+                        <button class="btn-secondary" onclick="filterMenu('breakfast')">Breakfast</button>
+                        <button class="btn-secondary" onclick="filterMenu('lunch')">Lunch</button>
+                        <button class="btn-secondary" onclick="filterMenu('snacks')">Snacks</button>
+                        <button class="btn-secondary" onclick="filterMenu('beverages')">Beverages</button>
+                        <button class="btn-secondary" onclick="filterMenu('stationary')">Stationary</button>
+                    </div>
+                    
+                    <div class="menu-grid">
+                        <div class="menu-item-pro card">
+                            <div class="menu-item-image">
+                                <div class="image-placeholder">
+                                    <i class="fas fa-hamburger"></i>
+                                </div>
+                            </div>
+                            <div class="menu-item-details">
+                                <h4>Grilled Chicken Burger</h4>
+                                <p class="item-description">Freshly grilled chicken with lettuce, tomato, and special sauce</p>
+                                <div class="item-meta">
+                                    <span class="item-price">$5.50</span>
+                                    <span class="item-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                        <span>(4.5)</span>
+                                    </span>
+                                </div>
+                                <div class="item-actions">
+                                    <div class="quantity-control">
+                                        <button class="qty-btn" onclick="decreaseQty('ITEM001')">-</button>
+                                        <span class="qty-value">1</span>
+                                        <button class="qty-btn" onclick="increaseQty('ITEM001')">+</button>
+                                    </div>
+                                    <button class="btn-primary" onclick="addToCart('ITEM001')">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="menu-item-pro card">
+                            <div class="menu-item-image">
+                                <div class="image-placeholder">
+                                    <i class="fas fa-bread-slice"></i>
+                                </div>
+                            </div>
+                            <div class="menu-item-details">
+                                <h4>Vegetable Sandwich</h4>
+                                <p class="item-description">Fresh vegetables with mayo and cheese on multigrain bread</p>
+                                <div class="item-meta">
+                                    <span class="item-price">$3.50</span>
+                                    <span class="item-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                        <span>(4.0)</span>
+                                    </span>
+                                </div>
+                                <div class="item-actions">
+                                    <div class="quantity-control">
+                                        <button class="qty-btn" onclick="decreaseQty('ITEM002')">-</button>
+                                        <span class="qty-value">1</span>
+                                        <button class="qty-btn" onclick="increaseQty('ITEM002')">+</button>
+                                    </div>
+                                    <button class="btn-primary" onclick="addToCart('ITEM002')">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="menu-item-pro card">
+                            <div class="menu-item-image">
+                                <div class="image-placeholder">
+                                    <i class="fas fa-pizza-slice"></i>
+                                </div>
+                            </div>
+                            <div class="menu-item-details">
+                                <h4>Margherita Pizza</h4>
+                                <p class="item-description">Classic pizza with tomato sauce, mozzarella, and fresh basil</p>
+                                <div class="item-meta">
+                                    <span class="item-price">$7.00</span>
+                                    <span class="item-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <span>(5.0)</span>
+                                    </span>
+                                </div>
+                                <div class="item-actions">
+                                    <div class="quantity-control">
+                                        <button class="qty-btn" onclick="decreaseQty('ITEM003')">-</button>
+                                        <span class="qty-value">1</span>
+                                        <button class="qty-btn" onclick="increaseQty('ITEM003')">+</button>
+                                    </div>
+                                    <button class="btn-primary" onclick="addToCart('ITEM003')">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="menu-item-pro card">
+                            <div class="menu-item-image">
+                                <div class="image-placeholder">
+                                    <i class="fas fa-coffee"></i>
+                                </div>
+                            </div>
+                            <div class="menu-item-details">
+                                <h4>Cappuccino</h4>
+                                <p class="item-description">Rich espresso with steamed milk and foam</p>
+                                <div class="item-meta">
+                                    <span class="item-price">$2.50</span>
+                                    <span class="item-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                        <span>(4.0)</span>
+                                    </span>
+                                </div>
+                                <div class="item-actions">
+                                    <div class="quantity-control">
+                                        <button class="qty-btn" onclick="decreaseQty('ITEM004')">-</button>
+                                        <span class="qty-value">1</span>
+                                        <button class="qty-btn" onclick="increaseQty('ITEM004')">+</button>
+                                    </div>
+                                    <button class="btn-primary" onclick="addToCart('ITEM004')">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="menu-item-pro card">
+                            <div class="menu-item-image">
+                                <div class="image-placeholder">
+                                    <i class="fas fa-ice-cream"></i>
+                                </div>
+                            </div>
+                            <div class="menu-item-details">
+                                <h4>Chocolate Ice Cream</h4>
+                                <p class="item-description">Creamy chocolate ice cream with nuts</p>
+                                <div class="item-meta">
+                                    <span class="item-price">$3.00</span>
+                                    <span class="item-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <span>(5.0)</span>
+                                    </span>
+                                </div>
+                                <div class="item-actions">
+                                    <div class="quantity-control">
+                                        <button class="qty-btn" onclick="decreaseQty('ITEM005')">-</button>
+                                        <span class="qty-value">1</span>
+                                        <button class="qty-btn" onclick="increaseQty('ITEM005')">+</button>
+                                    </div>
+                                    <button class="btn-primary" onclick="addToCart('ITEM005')">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="menu-item-pro card">
+                            <div class="menu-item-image">
+                                <div class="image-placeholder">
+                                    <i class="fas fa-apple-alt"></i>
+                                </div>
+                            </div>
+                            <div class="menu-item-details">
+                                <h4>Fruit Salad</h4>
+                                <p class="item-description">Seasonal fruits with honey and mint</p>
+                                <div class="item-meta">
+                                    <span class="item-price">$4.50</span>
+                                    <span class="item-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                        <span>(4.0)</span>
+                                    </span>
+                                </div>
+                                <div class="item-actions">
+                                    <div class="quantity-control">
+                                        <button class="qty-btn" onclick="decreaseQty('ITEM006')">-</button>
+                                        <span class="qty-value">1</span>
+                                        <button class="qty-btn" onclick="increaseQty('ITEM006')">+</button>
+                                    </div>
+                                    <button class="btn-primary" onclick="addToCart('ITEM006')">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Stationary Items Section -->
+                        <div class="col-12">
+                            <h3 style="margin: 20px 0 10px 15px;"><i class="fas fa-pencil-alt"></i> Stationary Items</h3>
+                        </div>
+                        
+                        <div class="menu-item-pro card" data-category="stationary">
+                            <div class="menu-item-image">
+                                <div class="image-placeholder">
+                                    <i class="fas fa-book"></i>
+                                </div>
+                            </div>
+                            <div class="menu-item-details">
+                                <h4>Notebooks (Pack of 5)</h4>
+                                <p class="item-description">Quality stationary items for your academic needs</p>
+                                <div class="item-meta">
+                                    <span class="item-price">$4.00</span>
+                                    <span class="item-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                        <span>(4.5)</span>
+                                    </span>
+                                </div>
+                                <div class="item-actions">
+                                    <div class="quantity-control">
+                                        <button class="qty-btn" onclick="decreaseQty('ITEM007')">-</button>
+                                        <span class="qty-value">1</span>
+                                        <button class="qty-btn" onclick="increaseQty('ITEM007')">+</button>
+                                    </div>
+                                    <button class="btn-primary" onclick="addToCart('ITEM007')">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="menu-item-pro card" data-category="stationary">
+                            <div class="menu-item-image">
+                                <div class="image-placeholder">
+                                    <i class="fas fa-pen"></i>
+                                </div>
+                            </div>
+                            <div class="menu-item-details">
+                                <h4>Ballpoint Pens (Pack of 10)</h4>
+                                <p class="item-description">Quality stationary items for your academic needs</p>
+                                <div class="item-meta">
+                                    <span class="item-price">$3.50</span>
+                                    <span class="item-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                        <span>(4.5)</span>
+                                    </span>
+                                </div>
+                                <div class="item-actions">
+                                    <div class="quantity-control">
+                                        <button class="qty-btn" onclick="decreaseQty('ITEM008')">-</button>
+                                        <span class="qty-value">1</span>
+                                        <button class="qty-btn" onclick="increaseQty('ITEM008')">+</button>
+                                    </div>
+                                    <button class="btn-primary" onclick="addToCart('ITEM008')">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="menu-item-pro card" data-category="stationary">
+                            <div class="menu-item-image">
+                                <div class="image-placeholder">
+                                    <i class="fas fa-highlighter"></i>
+                                </div>
+                            </div>
+                            <div class="menu-item-details">
+                                <h4>Highlighters (Set of 5)</h4>
+                                <p class="item-description">Quality stationary items for your academic needs</p>
+                                <div class="item-meta">
+                                    <span class="item-price">$5.00</span>
+                                    <span class="item-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                        <span>(4.5)</span>
+                                    </span>
+                                </div>
+                                <div class="item-actions">
+                                    <div class="quantity-control">
+                                        <button class="qty-btn" onclick="decreaseQty('ITEM009')">-</button>
+                                        <span class="qty-value">1</span>
+                                        <button class="qty-btn" onclick="increaseQty('ITEM009')">+</button>
+                                    </div>
+                                    <button class="btn-primary" onclick="addToCart('ITEM009')">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="menu-item-pro card" data-category="stationary">
+                            <div class="menu-item-image">
+                                <div class="image-placeholder">
+                                    <i class="fas fa-thumbtack"></i>
+                                </div>
+                            </div>
+                            <div class="menu-item-details">
+                                <h4>Stapler</h4>
+                                <p class="item-description">Quality stationary items for your academic needs</p>
+                                <div class="item-meta">
+                                    <span class="item-price">$6.00</span>
+                                    <span class="item-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                        <span>(4.5)</span>
+                                    </span>
+                                </div>
+                                <div class="item-actions">
+                                    <div class="quantity-control">
+                                        <button class="qty-btn" onclick="decreaseQty('ITEM010')">-</button>
+                                        <span class="qty-value">1</span>
+                                        <button class="qty-btn" onclick="increaseQty('ITEM010')">+</button>
+                                    </div>
+                                    <button class="btn-primary" onclick="addToCart('ITEM010')">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-8">
+                        <div class="card">
+                            <h3><i class="fas fa-shopping-cart"></i> My Order Summary</h3>
+                            <div id="cartItems" class="cart-items">
+                                <div class="empty-cart-message">Your cart is empty</div>
+                            </div>
+                            <div class="cart-summary">
+                                <div class="summary-row">
+                                    <span>Subtotal:</span>
+                                    <span id="subtotal">$0.00</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Tax (8%):</span>
+                                    <span id="tax">$0.00</span>
+                                </div>
+                                <div class="summary-row total">
+                                    <span>Total:</span>
+                                    <span id="total">$0.00</span>
+                                </div>
+                            </div>
+                            <div class="cart-actions">
+                                <button class="btn-secondary" onclick="clearCart()">Clear Cart</button>
+                                <button class="btn-primary" onclick="placeOrder()">Proceed to Checkout</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-4">
+                        <div class="card">
+                            <h3><i class="fas fa-info-circle"></i> Dining Information</h3>
+                            <div class="info-section">
+                                <h4>Hours of Operation</h4>
+                                <p>Monday - Friday: 7:00 AM - 8:00 PM</p>
+                                <p>Saturday - Sunday: 8:00 AM - 6:00 PM</p>
+                            </div>
+                            
+                            <div class="info-section">
+                                <h4>Special Services</h4>
+                                <ul>
+                                    <li><i class="fas fa-check-circle"></i> Dietary accommodations</li>
+                                    <li><i class="fas fa-check-circle"></i> Online ordering & pickup</li>
+                                    <li><i class="fas fa-check-circle"></i> Nutritional information available</li>
+                                    <li><i class="fas fa-check-circle"></i> Contactless payment options</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="info-section">
+                                <h4>Today's Nutrition Tip</h4>
+                                <p>Choose whole grains and lean proteins for sustained energy throughout the day.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <h3><i class="fas fa-percent"></i> Current Offers</h3>
+                            <div class="offer-card">
+                                <h4>Student Discount</h4>
+                                <p>10% off on all orders with valid student ID</p>
+                                <span class="discount-badge">SAVE 10%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Menu items data structure
+        const menuItems = {
+            'ITEM001': { id: 'ITEM001', name: 'Grilled Chicken Burger', price: 5.50, category: 'lunch', icon: 'fas fa-hamburger' },
+            'ITEM002': { id: 'ITEM002', name: 'Vegetable Sandwich', price: 3.50, category: 'breakfast', icon: 'fas fa-bread-slice' },
+            'ITEM003': { id: 'ITEM003', name: 'Margherita Pizza', price: 7.00, category: 'lunch', icon: 'fas fa-pizza-slice' },
+            'ITEM004': { id: 'ITEM004', name: 'Cappuccino', price: 2.50, category: 'beverages', icon: 'fas fa-coffee' },
+            'ITEM005': { id: 'ITEM005', name: 'Chocolate Ice Cream', price: 3.00, category: 'snacks', icon: 'fas fa-ice-cream' },
+            'ITEM006': { id: 'ITEM006', name: 'Fruit Salad', price: 4.50, category: 'snacks', icon: 'fas fa-apple-alt' },
+            // Stationary items
+            'ITEM007': { id: 'ITEM007', name: 'Notebooks (Pack of 5)', price: 4.00, category: 'stationary', icon: 'fas fa-book' },
+            'ITEM008': { id: 'ITEM008', name: 'Ballpoint Pens (Pack of 10)', price: 3.50, category: 'stationary', icon: 'fas fa-pen' },
+            'ITEM009': { id: 'ITEM009', name: 'Highlighters (Set of 5)', price: 5.00, category: 'stationary', icon: 'fas fa-highlighter' },
+            'ITEM010': { id: 'ITEM010', name: 'Stapler', price: 6.00, category: 'stationary', icon: 'fas fa-thumbtack' }
+        };
+
+        // Cart data structure
+        let cart = {};
+
+        // Add item to cart
+        function addToCart(itemId) {
+            if (cart[itemId]) {
+                cart[itemId].quantity++;
+            } else {
+                cart[itemId] = {
+                    ...menuItems[itemId],
+                    quantity: 1
+                };
+            }
+            updateCartDisplay();
+            alert(`${menuItems[itemId].name} added to cart`);
+        }
+
+        // Update item quantity in cart
+        function updateQuantity(itemId, change) {
+            if (cart[itemId]) {
+                cart[itemId].quantity += change;
+                if (cart[itemId].quantity <= 0) {
+                    delete cart[itemId];
+                }
+                updateCartDisplay();
+            }
+        }
+
+        // Increase quantity
+        function increaseQty(itemId) {
+            updateQuantity(itemId, 1);
+        }
+
+        // Decrease quantity
+        function decreaseQty(itemId) {
+            updateQuantity(itemId, -1);
+        }
+
+        // Update cart display
+        function updateCartDisplay() {
+            const cartContainer = document.getElementById('cartItems');
+            const subtotalElement = document.getElementById('subtotal');
+            const taxElement = document.getElementById('tax');
+            const totalElement = document.getElementById('total');
+            
+            if (Object.keys(cart).length === 0) {
+                cartContainer.innerHTML = '<div class="empty-cart-message">Your cart is empty</div>';
+                subtotalElement.textContent = '$0.00';
+                taxElement.textContent = '$0.00';
+                totalElement.textContent = '$0.00';
+                return;
+            }
+            
+            let cartHTML = '';
+            let subtotal = 0;
+            
+            for (const itemId in cart) {
+                const item = cart[itemId];
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                
+                cartHTML += `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <p>$${item.price.toFixed(2)} × ${item.quantity}</p>
+                    </div>
+                    <div class="cart-item-actions">
+                        <div class="quantity-control">
+                            <button class="qty-btn" onclick="decreaseQty('${itemId}')">-</button>
+                            <span class="qty-value">${item.quantity}</span>
+                            <button class="qty-btn" onclick="increaseQty('${itemId}')">+</button>
+                        </div>
+                        <span class="cart-item-total">$${itemTotal.toFixed(2)}</span>
+                    </div>
+                </div>`;
+            }
+            
+            cartContainer.innerHTML = cartHTML;
+            
+            const tax = subtotal * 0.08; // 8% tax
+            const total = subtotal + tax;
+            
+            subtotalElement.textContent = `$${subtotal.toFixed(2)}`;
+            taxElement.textContent = `$${tax.toFixed(2)}`;
+            totalElement.textContent = `$${total.toFixed(2)}`;
+        }
+
+        // Place order
+        function placeOrder() {
+            if (Object.keys(cart).length === 0) {
+                alert('Cart is empty');
+                return;
+            }
+            
+            let orderSummary = 'Order Confirmation:\n\n';
+            let total = 0;
+            
+            for (const itemId in cart) {
+                const item = cart[itemId];
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                orderSummary += `${item.name} ($${item.price.toFixed(2)} × ${item.quantity}) = $${itemTotal.toFixed(2)}\n`;
+            }
+            
+            const tax = total * 0.08;
+            const finalTotal = total + tax;
+            
+            orderSummary += `\nSubtotal: $${total.toFixed(2)}\n`;
+            orderSummary += `Tax (8%): $${tax.toFixed(2)}\n`;
+            orderSummary += `Total: $${finalTotal.toFixed(2)}\n\n`;
+            orderSummary += 'Order placed successfully! You will be notified when ready.';
+            
+            alert(orderSummary);
+            cart = {};
+            updateCartDisplay();
+        }
+
+        // Clear cart
+        function clearCart() {
+            if (Object.keys(cart).length === 0) {
+                alert('Cart is already empty');
+                return;
+            }
+            
+            if (confirm('Are you sure you want to clear the cart?')) {
+                cart = {};
+                updateCartDisplay();
+                alert('Cart cleared');
+            }
+        }
+
+        // Filter menu by category
+        function filterMenu(category) {
+            const menuItems = document.querySelectorAll('.menu-item-pro');
+            
+            menuItems.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            
+            // Update active button
+            document.querySelectorAll('.menu-categories .btn-secondary').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Find the clicked button and make it active
+            const buttons = document.querySelectorAll('.menu-categories .btn-secondary');
+            for (let i = 0; i < buttons.length; i++) {
+                if (buttons[i].textContent.toLowerCase().includes(category) || 
+                    (category === 'all' && buttons[i].textContent === 'All Items')) {
+                    buttons[i].classList.add('active');
+                    break;
+                }
+            }
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add category data to menu items
+            const menuElements = document.querySelectorAll('.menu-item-pro');
+            const itemIds = Object.keys(menuItems);
+            
+            menuElements.forEach((item, index) => {
+                if (index < itemIds.length) {
+                    const itemId = itemIds[index];
+                    if (itemId) {
+                        item.dataset.category = menuItems[itemId].category;
+                    }
+                }
+            });
+            
+            // Stationary items are now added directly to the HTML
+        });
+
+        // Stationary items are now added directly to the HTML
+
+        function logout() {
+            // Simple logout simulation
+            alert('Logged out successfully');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

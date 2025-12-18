@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Management System - Reports</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="page dashboard">
+        <nav class="navbar">
+            <div class="nav-left">
+                <i class="fas fa-user-shield"></i>
+                <h2>Admin Portal</h2>
+            </div>
+            <div class="nav-right">
+                <button onclick="toggleTheme()" class="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="language-selector">
+                    <select onchange="changeLanguage(this.value)">
+                        <option value="en">English</option>
+                        <option value="es">Español</option>
+                        <option value="fr">Français</option>
+                        <option value="hi">हिंदी</option>
+                    </select>
+                </div>
+                <div class="user-profile">
+                    <img src="https://via.placeholder.com/40" alt="Profile">
+                    <span id="adminName">Admin User</span>
+                </div>
+            </div>
+        </nav>
+        
+        <div class="dashboard-layout">
+            <aside class="sidebar">
+                <div class="sidebar-menu">
+                    <a href="admin-dashboard.html" class="menu-item">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="user-management.html" class="menu-item">
+                        <i class="fas fa-users-cog"></i>
+                        <span>User Management</span>
+                    </a>
+                    <a href="role-management.html" class="menu-item">
+                        <i class="fas fa-user-lock"></i>
+                        <span>Role Management</span>
+                    </a>
+                    <a href="reports.html" class="menu-item active">
+                        <i class="fas fa-file-export"></i>
+                        <span>Reports</span>
+                    </a>
+                    <a href="activity-logs.html" class="menu-item">
+                        <i class="fas fa-history"></i>
+                        <span>Activity Logs</span>
+                    </a>
+                    <a href="notice-board.html" class="menu-item">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>Notice Board</span>
+                    </a>
+                    <a href="events.html" class="menu-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Events</span>
+                    </a>
+                    <a href="course-management.html" class="menu-item">
+                        <i class="fas fa-book"></i>
+                        <span>Course Management</span>
+                    </a>
+                    <a href="assignment-management.html" class="menu-item">
+                        <i class="fas fa-tasks"></i>
+                        <span>Assignment Management</span>
+                    </a>
+                    <a href="certificates.html" class="menu-item">
+                        <i class="fas fa-certificate"></i>
+                        <span>Certificates</span>
+                    </a>
+                    <a href="index.html" class="menu-item" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </aside>
+            
+            <main class="main-content">
+                <section id="adminReportsSection" class="content-section active">
+                    <h2><i class="fas fa-file-export"></i> Report Generator</h2>
+                    
+                    <div class="card">
+                        <h3>Generate Custom Report</h3>
+                        <div class="form-group">
+                            <label>Report Type</label>
+                            <select id="reportType">
+                                <option value="attendance">Attendance Report</option>
+                                <option value="grades">Grade Report</option>
+                                <option value="finance">Financial Report</option>
+                                <option value="user-activity">User Activity Report</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Date Range</label>
+                            <div style="display: flex; gap: 10px;">
+                                <input type="date" id="startDate">
+                                <input type="date" id="endDate">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Filters</label>
+                            <select id="reportFilter">
+                                <option value="all">All Departments</option>
+                                <option value="cs">Computer Science</option>
+                                <option value="me">Mechanical Engineering</option>
+                                <option value="ee">Electrical Engineering</option>
+                            </select>
+                        </div>
+                        <button class="btn-primary" onclick="generateReport()">
+                            <i class="fas fa-chart-bar"></i> Generate Report
+                        </button>
+                    </div>
+                    
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <h3>Generated Reports</h3>
+                            <div class="search-box">
+                                <input type="text" placeholder="Search reports...">
+                                <button><i class="fas fa-search"></i></button>
+                            </div>
+                        </div>
+                        
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Report Name</th>
+                                    <th>Type</th>
+                                    <th>Date Generated</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Monthly Attendance Report - Nov 2025</td>
+                                    <td><span class="badge badge-info">Attendance</span></td>
+                                    <td>Dec 1, 2025</td>
+                                    <td><span class="badge badge-success">Completed</span></td>
+                                    <td>
+                                        <button class="btn-secondary" onclick="viewReport('REP001')">View</button>
+                                        <button class="btn-secondary" onclick="downloadReport('REP001')">Download</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Grade Distribution Report - Fall 2025</td>
+                                    <td><span class="badge badge-warning">Grades</span></td>
+                                    <td>Nov 28, 2025</td>
+                                    <td><span class="badge badge-success">Completed</span></td>
+                                    <td>
+                                        <button class="btn-secondary" onclick="viewReport('REP002')">View</button>
+                                        <button class="btn-secondary" onclick="downloadReport('REP002')">Download</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Financial Summary - Q4 2025</td>
+                                    <td><span class="badge badge-success">Finance</span></td>
+                                    <td>Nov 25, 2025</td>
+                                    <td><span class="badge badge-success">Completed</span></td>
+                                    <td>
+                                        <button class="btn-secondary" onclick="viewReport('REP003')">View</button>
+                                        <button class="btn-secondary" onclick="downloadReport('REP003')">Download</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+    <script>
+        // Initialize admin dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeAdmin();
+            // Set default dates
+            const today = new Date();
+            const lastMonth = new Date();
+            lastMonth.setMonth(lastMonth.getMonth() - 1);
+            document.getElementById('startDate').valueAsDate = lastMonth;
+            document.getElementById('endDate').valueAsDate = today;
+        });
+        
+        // Generate report function
+        function generateReport() {
+            const reportType = document.getElementById('reportType').value;
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+            const reportFilter = document.getElementById('reportFilter').value;
+            
+            // Validate inputs
+            if (!reportType || !startDate || !endDate) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            if (new Date(startDate) > new Date(endDate)) {
+                alert('Start date must be before end date');
+                return;
+            }
+            
+            // In a real implementation, this would generate the report
+            alert(`Generating ${reportType} report from ${startDate} to ${endDate}\nFilter: ${reportFilter}\n\nIn a real implementation, this would generate and save the report.`);
+        }
+        
+        // View report function
+        function viewReport(reportId) {
+            // In a real implementation, this would open the report
+            alert(`Viewing report ${reportId}\n\nIn a real implementation, this would open the report in a viewer.`);
+        }
+        
+        // Download report function
+        function downloadReport(reportId) {
+            // In a real implementation, this would download the report
+            alert(`Downloading report ${reportId}\n\nIn a real implementation, this would download the report file.`);
+        }
+    </script>
+</body>
+</html>

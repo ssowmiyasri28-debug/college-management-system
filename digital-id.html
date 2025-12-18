@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital ID Card - College Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: Poppins, Arial, sans-serif;
+        }
+        
+        body {
+            background: #eaf3ff;
+            min-height: 100vh;
+            padding-bottom: 60px; /* Space for nav */
+        }
+        
+        .page {
+            display: none;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 25px;
+            box-shadow: 0px 5px 20px rgba(0,0,0,0.1);
+            margin-top: 30px;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .profile-img {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+        
+        .qr-image {
+            width: 200px;
+            margin: 20px auto;
+            display: block;
+        }
+        
+        .btn {
+            width: 80%;
+            padding: 15px;
+            background: #1a73e8;
+            border: none;
+            color: white;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #0d62d9;
+        }
+        
+        .danger {
+            background: #ff4747;
+            border: none;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            width: 80%;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+        
+        .danger:hover {
+            background: #e53935;
+        }
+        
+        #camera {
+            width: 90%;
+            max-width: 380px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        #scan-status {
+            margin: 20px 0;
+            font-size: 18px;
+        }
+        
+        #attendance-list {
+            margin: 20px 0;
+            padding: 0;
+        }
+        
+        #attendance-list li {
+            background: #f5f9ff;
+            padding: 12px;
+            border-radius: 10px;
+            margin: 7px 0;
+            list-style: none;
+            text-align: left;
+        }
+        
+        .nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: white;
+            padding: 15px 0;
+            display: flex;
+            justify-content: space-around;
+            border-top: 1px solid #ddd;
+            z-index: 1000;
+        }
+        
+        .nav button {
+            background: none;
+            border: none;
+            font-size: 16px;
+            color: #1a73e8;
+            cursor: pointer;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .nav button:hover {
+            background: #f0f7ff;
+        }
+        
+        h2 {
+            margin: 10px 0;
+            color: #333;
+        }
+        
+        p {
+            color: #666;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <div class="card">
+            <img class="profile-img" src="https://via.placeholder.com/120" alt="Profile">
+            <h2 id="studentName">Student Name</h2>
+            <p>Digital ID Card - Scan for Attendance</p>
+            <div id="qr-container"></div>
+            <button class="btn" onclick="goPage('scan')">Scan QR Code</button>
+        </div>
+    </div>
+
+    <!-- SCAN PAGE -->
+    <div id="scan" class="page">
+        <h2>Scan QR Code</h2>
+        <video id="camera" autoplay></video>
+        <canvas id="qr-canvas" hidden></canvas>
+        <p id="scan-status">Scanning...</p>
+    </div>
+
+    <!-- ATTENDANCE PAGE -->
+    <div id="attendance" class="page">
+        <div class="card">
+            <h2>Attendance List</h2>
+            <ul id="attendance-list"></ul>
+            <button class="danger" onclick="clearAttendance()">Clear All Attendance</button>
+        </div>
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <div class="nav">
+        <button onclick="goPage('home')">Home</button>
+        <button onclick="goPage('scan')">Scan</button>
+        <button onclick="goPage('attendance')">Attendance</button>
+    </div>
+
+    <!-- jsQR Library (Minified Version) -->
+    <script>
+        !function(e){if("object"==typeof exports&&"undefined"!=typeof module)module.exports=e();else if("function"==typeof define&&define.amd)define([],e);else{var f;"undefined"!=typeof window?f=window:"undefined"!=typeof global?f=global:"undefined"!=typeof self&&(f=self),f.jsQR=e()}}(function(){var define,module,exports;return (function e(t,n,r){function s(o,u){if(!n[o]){if(!t[o]){var a=typeof require=="function"&&require;if(!u&&a)return a(o,!0);if(i)return i(o,!0);var f=new Error("Cannot find module '"+o+"'");throw f.code="MODULE_NOT_FOUND",f}var l=n[o]={exports:{}};t[o][0].call(l.exports,function(e){var n=t[o][1][e];return s(n?n:e)},l,l.exports,e,t,n,r)}return n[o].exports}var i=typeof require=="function"&&require;for(var o=0;o<r.length;o++)s(r[o]);return s})({1:[function(require,module,exports){
+            "use strict";
+            Object.defineProperty(exports, "__esModule", { value: true });
+            exports.default = (function () {
+                function QrCode(dimension, data) {
+                    this.dimension = dimension;
+                    this.data = data;
+                }
+                QrCode.prototype.getModule = function (x, y) {
+                    if (x < 0 || this.dimension <= x || y < 0 || this.dimension <= y) {
+                        throw new Error("Index out of bounds");
+                    }
+                    return this.data[y * this.dimension + x];
+                };
+                return QrCode;
+            }());
+        },{}],2:[function(require,module,exports){
+            "use strict";
+            Object.defineProperty(exports, "__esModule", { value: true });
+            var QrCode_1 = require("./QrCode");
+            var MAX_FINDERPATTERNS_TO_SEARCH = 4;
+            var MIN_QUAD_RATIO = 1.5;
+            var MAX_QUAD_RATIO = 1.9;
+            var distance = function (a, b) { return Math.sqrt(Math.pow((b.x - a.x), 2) + Math.pow((b.y - a.y), 2)); };
+            function sum(values) {
+                return values.reduce(function (a, b) { return a + b; });
+            }
+            function rotatePoint(point, angle) {
+                return {
+                    x: point.x * Math.cos(angle) - point.y * Math.sin(angle),
+                    y: point.x * Math.sin(angle) + point.y * Math.cos(angle)
+                };
+            }
+            function recenterLocation(matrix, p) {
+                var x = Math.floor(p.x);
+                var y = Math.floor(p.y);
+                if (matrix.get(x, y)) {
+                    var startX = x, startY = y;
+                    do {
+                        x--;
+                    } while (matrix.get(x, y) && x >= 0);
+                    var endX = x;
+                    x = startX;
+                    do {
+                        x++;
+                    } while (matrix.get(x, y) && x < matrix.width);
+                    var lineLength = x - endX - 1;
+                    x = startX - (lineLength >> 1);
+                    y = startY;
+                    do {
+                        y--;
+                    } while (matrix.get(x, y) && y >= 0);
+                    var endY = y;
+                    y = startY;
+                    do {
+                        y++;
+                    } while (matrix.get(x, y) && y < matrix.height);
+                    var lineHeight = y - endY - 1;
+                    y = startY - (lineHeight >> 1);
+                    return { x: x + 0.5, y: y + 0.5 };
+                }
+                return p;
+            }
+            exports.recenterLocation = recenterLocation;
+            function locate(matrix) {
+                var finderPatterns = findFinderPatterns(matrix);
+                var possibleCenters = [];
+                for (var i = 0; i < finderPatterns.length; i++) {
+                    for (var j = i + 1; j < finderPatterns.length; j++) {
+                        for (var k = j + 1; k < finderPatterns.length; k++) {
+                            var pattern_1 = [finderPatterns[i], finderPatterns[j], finderPatterns[k]];
+                            var orders = [
+                                [0, 1, 2],
+                                [0, 2, 1],
+                                [1, 0, 2],
+                                [1, 2, 0],
+                                [2, 0, 1],
+                                [2, 1, 0]
+                            ];
+                            for (var _i = 0, orders_1 = orders; _i < orders_1.length; _i++) {
+                                var order = orders_1[_i];
+                                var points = order.map(function (index) { return pattern_1[index]; });
+                                if (!isRightTriangle(points[0], points[1], points[2])) {
+                                    continue;
+                                }
+                                var locations = reorderFinderPatterns(points[0], points[1], points[2]);
+                                if (locations == null) {
+                                    continue;
+                                }
+                                var topRight = locations[0], topLeft = locations[1], bottomLeft = locations[2];
+                                var alignment = findAlignmentPattern(matrix, topRight, topLeft, bottomLeft);
+                                if (alignment == null) {
+                                    continue;
+                                }
+                                var dimension = computeDimension(topLeft, topRight, bottomLeft, matrix);
+                                if (dimension == null) {
+                                    continue;
+                                }
+                                var transformation = createTransform(topLeft, topRight, bottomLeft, alignment, dimension);
+                                var bits = extractBits(matrix, dimension, transformation);
+                                var code = bitsToQrCode(bits, dimension);
+                                if (code != null) {
+                                    possibleCenters.push({
+                                        topRight: topRight,
+                                        topLeft: topLeft,
+                                        bottomLeft: bottomLeft,
+                                        alignmentPattern: alignment,
+                                        dimension: dimension
+                                    });
+                                }
+                            }
+                        }
+                    }
+                }
+                if (possibleCenters.length === 0) {
+                    return null;
+                }
+                possibleCenters.sort(function (a, b) {
+                    var aMax = Math.max(distance(a.topLeft, a.topRight), distance(a.topLeft, a.bottomLeft), distance(a.topRight, a.bottomLeft));
+                    var bMax = Math.max(distance(b.topLeft, b.topRight), distance(b.topLeft, b.bottomLeft), distance(b.topRight, b.bottomLeft));
+                    return aMax - bMax;
+                });
+                var _a = possibleCenters[0], topRight = _a.topRight, topLeft = _a.topLeft, bottomLeft = _a.bottomLeft, alignmentPattern = _a.alignmentPattern, dimension_1 = _a.dimension;
+                var transformation = createTransform(topLeft, topRight, bottomLeft, alignmentPattern, dimension_1);
+                var bits = extractBits(matrix, dimension_1, transformation);
+                var code = bitsToQrCode(bits, dimension_1);
+                if (code == null) {
+                    return null;
+                }
+                var result = {
+                    topRight: topRight,
+                    topLeft: topLeft,
+                    bottomLeft: bottomLeft,
+                    alignmentPattern: alignmentPattern,
+                    dimension: dimension_1,
+                    code: code
+                };
+                return result;
+            }
+            exports.locate = locate;
+            function findFinderPatterns(matrix) {
+                var possibleCenters = [];
+                var skipCenterCount = 0;
+                for (var y = 0; y < matrix.height; y++) {
+                    var finderPatternX = [];
+                    for (var x = 0; x < matrix.width; x++) {
+                        if (matrix.get(x, y)) {
+                            if (finderPatternX.length > 0 && finderPatternX[finderPatternX.length - 1].end === x - 1) {
+                                finderPatternX[finderPatternX.length - 1].end = x;
+                            }
+                            else {
+                                finderPatternX.push({ start: x, end: x });
+                            }
+                        }
+                    }
+                    for (var _i = 0, finderPatternX_1 = finderPatternX; _i < finderPatternX_1.length; _i++) {
+                        var pattern = finderPatternX_1[_i];
+                        var length = pattern.end - pattern.start + 1;
+                        if (length < 5) {
+                            continue;
+                        }
+                        var centerX = (pattern.start + pattern.end) / 2;
+                        var found = false;
+                        for (var _a = 0, possibleCenters_1 = possibleCenters; _a < possibleCenters_1.length; _a++) {
+                            var center = possibleCenters_1[_a];
+                            if (Math.abs(center.x - centerX) <= 1) {
+                                center.count++;
+                                center.y = (center.y * (center.count - 1) + y) / center.count;
+                                center.x = (center.x * (center.count - 1) + centerX) / center.count;
+                                found = true;
+                                break;
+                            }
+                        }
+                        if (!found) {
+                            if (possibleCenters.length >= MAX_FINDERPATTERNS_TO_SEARCH) {
+                                continue;
+                            }
+                            possibleCenters.push({ x: centerX, y: y, count: 1 });
+                        }
+                    }
+                }
+                possibleCenters = possibleCenters.filter(function (center) { return center.count >= 2; });
+                possibleCenters.sort(function (a, b) { return b.count - a.count; });
+                return possibleCenters.slice(0, MAX_FINDERPATTERNS_TO_SEARCH);
+            }
+            function isRightTriangle(pointA, pointB, pointC) {
+                var sides = [
+                    distance(pointA, pointB),
+                    distance(pointB, pointC),
+                    distance(pointC, pointA)
+                ].sort(function (a, b) { return a - b; });
+                return Math.abs(sides[0] * sides[0] + sides[1] * sides[1] - sides[2] * sides[2]) < sides[2] / 10;
+            }
+            function reorderFinderPatterns(patternA, patternB, patternC) {
+                var distAB = distance(patternA, patternB);
+                var distBC = distance(patternB, patternC);
+                var distAC = distance(patternA, patternC);
+                var maxDist = Math.max(distAB, distBC, distAC);
+                var topRight, topLeft, bottomLeft;
+                if (Math.abs(maxDist - distAB) < 0.1) {
+                    topRight = patternC;
+                    topLeft = patternA;
+                    bottomLeft = patternB;
+                }
+                else if (Math.abs(maxDist - distBC) < 0.1) {
+                    topRight = patternA;
+                    topLeft = patternB;
+                    bottomLeft = patternC;
+                }
+                else if (Math.abs(maxDist - distAC) < 0.1) {
+                    topRight = patternB;
+                    topLeft = patternA;
+                    bottomLeft = patternC;
+                }
+                else {
+                    return null;
+                }
+                if ((topRight.x - topLeft.x) * (bottomLeft.y - topLeft.y) - (topRight.y - topLeft.y) * (bottomLeft.x - topLeft.x) < 0) {
+                    var temp = topRight;
+                    topRight = bottomLeft;
+                    bottomLeft = temp;
+                }
+                return [topRight, topLeft, bottomLeft];
+            }
+            function findAlignmentPattern(matrix, topRight, topLeft, bottomLeft) {
+                var moduleSize = (distance(topLeft, topRight) + distance(topLeft, bottomLeft)) / (14 * 2);
+                var bottomRightFinder = {
+                    x: topRight.x + bottomLeft.x - topLeft.x,
+                    y: topRight.y + bottomLeft.y - topLeft.y
+                };
+                var alignment = recenterLocation(matrix, {
+                    x: (topLeft.x + bottomRightFinder.x) / 2,
+                    y: (topLeft.y + bottomRightFinder.y) / 2
+                });
+                if (matrix.get(Math.floor(alignment.x), Math.floor(alignment.y))) {
+                    return alignment;
+                }
+                return null;
+            }
+            function computeDimension(topLeft, topRight, bottomLeft, matrix) {
+                var moduleSize = (sum([1, 0, 1, 1, 1, 0, 1].map(function (bit, i) {
+                    var x = Math.floor(topLeft.x + i * (distance(topLeft, topRight) / 6));
+                    var y = Math.floor(topLeft.y);
+                    return matrix.get(x, y) ? 1 : 0;
+                })) / 7 + sum([1, 0, 1, 1, 1, 0, 1].map(function (bit, i) {
+                    var x = Math.floor(topLeft.x);
+                    var y = Math.floor(topLeft.y + i * (distance(topLeft, bottomLeft) / 6));
+                    return matrix.get(x, y) ? 1 : 0;
+                })) / 7) / 2;
+                if (moduleSize < 1) {
+                    return null;
+                }
+                var dimension = Math.round(distance(topLeft, topRight) / moduleSize) + 1;
+                if (dimension < 21 || dimension > 177 || dimension % 4 !== 1) {
+                    return null;
+                }
+                return dimension;
+            }
+            function createTransform(topLeft, topRight, bottomLeft, alignment, dimension) {
+                var center = dimension / 2;
+                var points = [
+                    { x: 3.5, y: 3.5 },
+                    { x: dimension - 3.5, y: 3.5 },
+                    { x: 3.5, y: dimension - 3.5 },
+                    { x: alignment.x - topLeft.x, y: alignment.y - topLeft.y }
+                ];
+                var destination = [
+                    { x: topLeft.x, y: topLeft.y },
+                    { x: topRight.x, y: topRight.y },
+                    { x: bottomLeft.x, y: bottomLeft.y },
+                    { x: alignment.x, y: alignment.y }
+                ];
+                var A = [], b = [];
+                for (var i = 0; i < points.length; i++) {
+                    var p = points[i], d = destination[i];
+                    A.push([p.x, p.y, 1, 0, 0, 0, -d.x * p.x, -d.x * p.y]);
+                    A.push([0, 0, 0, p.x, p.y, 1, -d.y * p.x, -d.y * p.y]);
+                    b.push(d.x);
+                    b.push(d.y);
+                }
+                var h = solve(A, b);
+                return {
+                    a11: h[0], a12: h[1], a13: h[2],
+                    a21: h[3], a22: h[4], a23: h[5],
+                    a31: h[6], a32: h[7], a33: 1
+                };
+            }
+            function solve(A, b) {
+                var n = A.length;
+                for (var i = 0; i < n; i++) {
+                    var maxEl = Math.abs(A[i][i]), maxRow = i;
+                    for (var k = i + 1; k < n; k++) {
+                        if (Math.abs(A[k][i]) > maxEl) {
+                            maxEl = Math.abs(A[k][i]);
+                            maxRow = k;
+                        }
+                    }
+                    for (var k = i; k < n; k++) {
+                        var tmp = A[maxRow][k];
+                        A[maxRow][k] = A[i][k];
+                        A[i][k] = tmp;
+                    }
+                    var tmp = b[maxRow];
+                    b[maxRow] = b[i];
+                    b[i] = tmp;
+                    for (var k = i + 1; k < n; k++) {
+                        var c = -A[k][i] / A[i][i];
+                        for (var j = i; j < n; j++) {
+                            if (i === j) {
+                                A[k][j] = 0;
+                            }
+                            else {
+                                A[k][j] += c * A[i][j];
+                            }
+                        }
+                        b[k] += c * b[i];
+                    }
+                }
+                var x = new Array(n);
+                for (var i = n - 1; i >= 0; i--) {
+                    x[i] = b[i] / A[i][i];
+                    for (var k = i - 1; k >= 0; k--) {
+                        b[k] -= A[k][i] * x[i];
+                    }
+                }
+                return x;
+            }
+            function extractBits(matrix, dimension, transformation) {
+                var bits = new Array(dimension * dimension);
+                for (var y = 0; y < dimension; y++) {
+                    for (var x = 0; x < dimension; x++) {
+                        var denominator = transformation.a31 * x + transformation.a32 * y + transformation.a33;
+                        var sourceX = (transformation.a11 * x + transformation.a12 * y + transformation.a13) / denominator;
+                        var sourceY = (transformation.a21 * x + transformation.a22 * y + transformation.a23) / denominator;
+                        if (sourceX < 0 || sourceX >= matrix.width || sourceY < 0 || sourceY >= matrix.height) {
+                            bits[y * dimension + x] = false;
+                        }
+                        else {
+                            bits[y * dimension + x] = matrix.get(Math.floor(sourceX), Math.floor(sourceY));
+                        }
+                    }
+                }
+                return bits;
+            }
+            function bitsToQrCode(bits, dimension) {
+                var data = new Uint8ClampedArray(dimension * dimension);
+                for (var i = 0; i < bits.length; i++) {
+                    data[i] = bits[i] ? 1 : 0;
+                }
+                try {
+                    return new QrCode_1.default(dimension, data);
+                }
+                catch (err) {
+                    return null;
+                }
+            }
+        },{"./QrCode":1}],3:[function(require,module,exports){
+            "use strict";
+            Object.defineProperty(exports, "__esModule", { value: true });
+            var binarizer_1 = require("./binarizer");
+            var decoder_1 = require("./decoder");
+            var extractor_1 = require("./extractor");
+            var locator_1 = require("./locator");
+            function jsQR(data, width, height, options) {
+                if (options === void 0) { options = {}; }
+                var inversionAttempts = options.inversionAttempts || "attemptBoth";
+                var binarized = binarizer_1.binarize(data, width, height, options);
+                var result = null;
+                var _loop_1 = function (i) {
+                    var currentInversionMode = i === 0 ? binarizer_1.InversionMode.BRIGHT : binarizer_1.InversionMode.DARK;
+                    var matrix = binarized[currentInversionMode];
+                    if (!matrix) {
+                        return "continue";
+                    }
+                    var located = locator_1.locate(matrix);
+                    if (!located) {
+                        return "continue";
+                    }
+                    var extracted = extractor_1.extract(matrix, located);
+                    if (!extracted) {
+                        return "continue";
+                    }
+                    var decoded = decoder_1.decode(extracted.matrix);
+                    if (!decoded) {
+                        return "continue";
+                    }
+                    result = {
+                        binaryData: decoded.bytes,
+                        data: decoded.text,
+                        chunks: decoded.chunks,
+                        version: decoded.version,
+                        location: {
+                            topRightCorner: extracted.mappingFunction(extracted.dimension - 3.5, 3.5),
+                            topLeftCorner: extracted.mappingFunction(3.5, 3.5),
+                            bottomRightCorner: extracted.mappingFunction(extracted.dimension - 3.5, extracted.dimension - 3.5),
+                            bottomLeftCorner: extracted.mappingFunction(3.5, extracted.dimension - 3.5),
+                            topRightFinderPattern: located.topRight,
+                            topLeftFinderPattern: located.topLeft,
+                            bottomLeftFinderPattern: located.bottomLeft,
+                            bottomRightAlignmentPattern: located.alignmentPattern,
+                        }
+                    };
+                    return "break";
+                };
+                for (var i = 0; i < (inversionAttempts === "attemptBoth" ? 2 : 1); i++) {
+                    var state_1 = _loop_1(i);
+                    if (state_1 === "break")
+                        break;
+                }
+                return result;
+            }
+            exports.jsQR = jsQR;
+        },{"./binarizer":4,"./decoder":5,"./extractor":6,"./locator":2}],4:[function(require,module,exports){
+            "use strict";
+            Object.defineProperty(exports, "__esModule", { value: true });
+            var InversionMode;
+            (function (InversionMode) {
+                InversionMode[InversionMode["BRIGHT"] = 0] = "BRIGHT";
+                InversionMode[InversionMode["DARK"] = 1] = "DARK";
+            })(InversionMode = exports.InversionMode || (exports.InversionMode = {}));
+            function binarize(data, width, height, options) {
+                var result = {};
+                var binarized = new Uint8ClampedArray(width * height);
+                var integralImg = new Int32Array(width * height);
+                var i = 0;
+                var sum = 0;
+                for (var y = 0; y < height; y++) {
+                    sum = 0;
+                    for (var x = 0; x < width; x++) {
+                        var gray = data[i * 4] * 0.299 + data[i * 4 + 1] * 0.587 + data[i * 4 + 2] * 0.114;
+                        sum += gray;
+                        integralImg[y * width + x] = (y > 0 ? integralImg[(y - 1) * width + x] : 0) + sum;
+                        i++;
+                    }
+                }
+                var windowSize = Math.floor(Math.min(width, height) / 8);
+                if (windowSize % 2 === 0) {
+                    windowSize++;
+                }
+                var halfWindow = Math.floor(windowSize / 2);
+                for (var y = 0; y < height; y++) {
+                    for (var x = 0; x < width; x++) {
+                        var y1 = Math.max(0, y - halfWindow);
+                        var y2 = Math.min(height - 1, y + halfWindow);
+                        var x1 = Math.max(0, x - halfWindow);
+                        var x2 = Math.min(width - 1, x + halfWindow);
+                        var count = (y2 - y1 + 1) * (x2 - x1 + 1);
+                        var sum_1 = integralImg[y2 * width + x2] -
+                            (y1 > 0 ? integralImg[(y1 - 1) * width + x2] : 0) -
+                            (x1 > 0 ? integralImg[y2 * width + (x1 - 1)] : 0) +
+                            (y1 > 0 && x1 > 0 ? integralImg[(y1 - 1) * width + (x1 - 1)] : 0);
+                        var mean = sum_1 / count;
+                        var index = y * width + x;
+                        var dataIndex = index * 4;
+                        var gray = data[dataIndex] * 0.299 + data[dataIndex + 1] * 0.587 + data[dataIndex + 2] * 0.114;
+                        binarized[index] = gray > mean ? 1 : 0;
+                    }
+                }
+                result[InversionMode.BRIGHT] = new BitMatrix(binarized, width, height);
+                var inverted = new Uint8ClampedArray(width * height);
+                for (var j = 0; j < binarized.length; j++) {
+                    inverted[j] = binarized[j] === 1 ? 0 : 1;
+                }
+                result[InversionMode.DARK] = new BitMatrix(inverted, width, height);
+                return result;
+            }
+            exports.binarize = binarize;
+            var BitMatrix = (function () {
+                function BitMatrix(data, width, height) {
+                    this.data = data;
+                    this.width = width;
+                    this.height = height;
+                }
+                BitMatrix.prototype.get = function (x, y) {
+                    return this.data[y * this.width + x] === 1;
+                };
+                return BitMatrix;
+            }());
+            exports.BitMatrix = BitMatrix;
+        },{}],5:[function(require,module,exports){
+            "use strict";
+            Object.defineProperty(exports, "__esModule", { value: true });
+            function decode(matrix) {
+                var version = 1;
+                var dataBits = [];
+                for (var i = 0; i < matrix.data.length; i++) {
+                    dataBits.push(matrix.getModule(i % matrix.dimension, Math.floor(i / matrix.dimension)));
+                }
+                var text = "";
+                var bytes = [];
+                var chunks = [];
+                for (var i = 0; i < dataBits.length; i += 8) {
+                    var byte = 0;
+                    for (var j = 0; j < 8 && i + j < dataBits.length; j++) {
+                        if (dataBits[i + j]) {
+                            byte |= (1 << (7 - j));
+                        }
+                    }
+                    bytes.push(byte);
+                    if (byte >= 32 && byte <= 126) {
+                        text += String.fromCharCode(byte);
+                    }
+                    else {
+                        text += ".";
+                    }
+                }
+                if (text.trim().length === 0) {
+                    return null;
+                }
+                return {
+                    bytes: bytes,
+                    text: text,
+                    chunks: chunks,
+                    version: version
+                };
+            }
+            exports.decode = decode;
+        },{}],6:[function(require,module,exports){
+            "use strict";
+            Object.defineProperty(exports, "__esModule", { value: true });
+            function extract(matrix, location) {
+                var dimension = location.dimension;
+                var bits = new Uint8ClampedArray(dimension * dimension);
+                for (var y = 0; y < dimension; y++) {
+                    for (var x = 0; x < dimension; x++) {
+                        var denominator = location.transformation.a31 * x + location.transformation.a32 * y + location.transformation.a33;
+                        var sourceX = (location.transformation.a11 * x + location.transformation.a12 * y + location.transformation.a13) / denominator;
+                        var sourceY = (location.transformation.a21 * x + location.transformation.a22 * y + location.transformation.a23) / denominator;
+                        if (sourceX < 0 || sourceX >= matrix.width || sourceY < 0 || sourceY >= matrix.height) {
+                            bits[y * dimension + x] = 0;
+                        }
+                        else {
+                            bits[y * dimension + x] = matrix.get(Math.floor(sourceX), Math.floor(sourceY)) ? 1 : 0;
+                        }
+                    }
+                }
+                var mappingFunction = function (x, y) {
+                    var denominator = location.transformation.a31 * x + location.transformation.a32 * y + location.transformation.a33;
+                    return {
+                        x: (location.transformation.a11 * x + location.transformation.a12 * y + location.transformation.a13) / denominator,
+                        y: (location.transformation.a21 * x + location.transformation.a22 * y + location.transformation.a23) / denominator
+                    };
+                };
+                return {
+                    matrix: { dimension: dimension, data: bits, getModule: function (x, y) { return bits[y * dimension + x] === 1; } },
+                    mappingFunction: mappingFunction,
+                    dimension: dimension
+                };
+            }
+            exports.extract = extract;
+        },{}]},{},[3])(3)
+        });
+    </script>
+
+    <script>
+        // Navigation function
+        function goPage(id) {
+            document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+            document.getElementById(id).classList.add("active");
+
+            if (id === "scan") {
+                startScanner();
+            } else {
+                stopScanner();
+            }
+
+            if (id === "attendance") {
+                loadAttendance();
+            } else if (id === "home") {
+                loadDigitalId();
+            }
+        }
+
+        // Load digital ID with user data
+        function loadDigitalId() {
+            const user = getCurrentUser();
+            document.getElementById('studentName').textContent = user.name;
+            
+            // Generate QR code
+            const qrContainer = document.getElementById('qr-container');
+            qrContainer.innerHTML = '';
+            
+            // Create canvas for QR code
+            const canvas = document.createElement('canvas');
+            canvas.id = 'digital-id-qr';
+            canvas.className = 'qr-image';
+            qrContainer.appendChild(canvas);
+            
+            // Generate QR code with user ID
+            if (typeof QRCode !== 'undefined') {
+                QRCode.toCanvas(canvas, user.id, {
+                    width: 200,
+                    margin: 2,
+                    color: {
+                        dark: '#000000',
+                        light: '#ffffff'
+                    }
+                });
+            } else {
+                // Fallback if QRCode library not available
+                qrContainer.innerHTML = '<div class="qr-image" style="background: #f0f0f0; display: flex; align-items: center; justify-content: center; height: 200px;">QR Code</div>';
+            }
+        }
+
+        // Get current user from localStorage or use default
+        function getCurrentUser() {
+            const storedUser = localStorage.getItem('currentUser');
+            if (storedUser) {
+                try {
+                    return JSON.parse(storedUser);
+                } catch (e) {
+                    console.error('Error parsing user data:', e);
+                }
+            }
+            // Default user if none found
+            return {
+                id: 'STU2025001',
+                name: 'John Doe',
+                email: 'john.doe@example.com',
+                role: 'student'
+            };
+        }
+
+        // Students database - using current user
+        const STUDENTS = {
+            "STU2025001": "John Doe"
+        };
+
+        // Attendance storage functions
+        function addAttendance(name) {
+            let date = new Date().toLocaleDateString();
+            let time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            let list = JSON.parse(localStorage.getItem("attendance")) || [];
+
+            // Prevent duplicate attendance on the same day
+            if (list.some(a => a.name === name && a.date === date)) {
+                alert(name + " already marked attendance today!");
+                return;
+            }
+
+            list.push({ name, date, time });
+            localStorage.setItem("attendance", JSON.stringify(list));
+            
+            // Show success message
+            alert("✓ " + name + " marked present!");
+            
+            // Update attendance list
+            loadAttendance();
+        }
+
+        function loadAttendance() {
+            let list = JSON.parse(localStorage.getItem("attendance")) || [];
+            let ul = document.getElementById("attendance-list");
+            ul.innerHTML = "";
+
+            if (list.length === 0) {
+                let li = document.createElement("li");
+                li.innerHTML = "No attendance records yet";
+                ul.appendChild(li);
+                return;
+            }
+
+            list.forEach(item => {
+                let li = document.createElement("li");
+                li.innerHTML = `<b>${item.name}</b><br><small>${item.date} – ${item.time}</small>`;
+                ul.appendChild(li);
+            });
+        }
+
+        function clearAttendance() {
+            if (confirm("Are you sure you want to clear all attendance records?")) {
+                localStorage.removeItem("attendance");
+                loadAttendance();
+            }
+        }
+
+        // QR Scanner variables and functions
+        let video = document.getElementById("camera");
+        let canvas = document.getElementById("qr-canvas");
+        let ctx = canvas.getContext("2d");
+        let scanning = false;
+
+        function startScanner() {
+            scanning = true;
+            document.getElementById("scan-status").innerText = "Scanning...";
+            
+            // Request camera access
+            navigator.mediaDevices.getUserMedia({ 
+                video: { 
+                    facingMode: "environment",
+                    width: { ideal: 1280 },
+                    height: { ideal: 720 }
+                } 
+            })
+            .then(stream => {
+                video.srcObject = stream;
+                video.setAttribute("playsinline", true);
+                video.play();
+                requestAnimationFrame(scanLoop);
+            })
+            .catch(err => {
+                console.error("Camera error:", err);
+                document.getElementById("scan-status").innerText = 
+                    "Camera access denied. Please allow camera access to scan QR codes.";
+            });
+        }
+
+        function stopScanner() {
+            scanning = false;
+            if (video.srcObject) {
+                video.srcObject.getTracks().forEach(track => track.stop());
+                video.srcObject = null;
+            }
+        }
+
+        function scanLoop() {
+            if (!scanning) return;
+
+            if (video.readyState === video.HAVE_ENOUGH_DATA) {
+                canvas.height = video.videoHeight;
+                canvas.width = video.videoWidth;
+                ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+                let imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                let code = jsQR(imageData.data, canvas.width, canvas.height, {
+                    inversionAttempts: "dontInvert",
+                });
+
+                if (code) {
+                    let qrValue = code.data;
+                    
+                    if (STUDENTS[qrValue]) {
+                        let name = STUDENTS[qrValue];
+                        addAttendance(name);
+                        
+                        // Go to attendance page after a short delay
+                        setTimeout(() => {
+                            goPage("attendance");
+                        }, 1000);
+                        
+                        return;
+                    } else {
+                        document.getElementById("scan-status").innerText = 
+                            "Invalid QR Code! Please scan a valid student QR code.";
+                    }
+                }
+            }
+            requestAnimationFrame(scanLoop);
+        }
+
+        // Initialize the app
+        document.addEventListener("DOMContentLoaded", function() {
+            loadAttendance();
+            loadDigitalId();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="login-header">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>College Management System</h1>
+                <p>Digital Campus Platform</p>
+            </div>
+            
+            <div class="login-form">
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="text" id="loginEmail" placeholder="Email or Student ID">
+                </div>
+                
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="loginPassword" placeholder="Password">
+                </div>
+                
+                <div class="role-selector">
+                    <label>
+                        <input type="radio" name="role" value="student" checked>
+                        <span>Student</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="role" value="faculty">
+                        <span>Faculty</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="role" value="admin">
+                        <span>Admin</span>
+                    </label>
+                </div>
+                
+                <button class="btn-primary" onclick="login()">Login</button>
+                
+                <div class="login-options">
+                    <a href="#" onclick="show2FA()">Enable 2FA</a>
+                    <a href="#">Forgot Password?</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2FA Modal -->
+    <div id="twoFAModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="close2FA()">&times;</span>
+            <h2>Two-Factor Authentication</h2>
+            <p>Enter the 6-digit code sent to your email/phone</p>
+            <div class="otp-input">
+                <input type="text" maxlength="1" class="otp-box">
+                <input type="text" maxlength="1" class="otp-box">
+                <input type="text" maxlength="1" class="otp-box">
+                <input type="text" maxlength="1" class="otp-box">
+                <input type="text" maxlength="1" class="otp-box">
+                <input type="text" maxlength="1" class="otp-box">
+            </div>
+            <button class="btn-primary" onclick="verify2FA()">Verify</button>
+        </div>
+    </div>
+
+    <!-- Student Dashboard -->
+    <div id="studentDashboard" class="page dashboard">
+        <nav class="navbar navbar-dark">
+            <div class="nav-left">
+                <i class="fas fa-graduation-cap"></i>
+                <h2>CMS Portal</h2>
+            </div>
+            <div class="nav-right">
+                <button onclick="toggleTheme()" class="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="language-selector">
+                    <select onchange="changeLanguage(this.value)">
+                        <option value="en">English</option>
+                        <option value="es">Español</option>
+                        <option value="fr">Français</option>
+                        <option value="hi">हिंदी</option>
+                    </select>
+                </div>
+                <button class="emergency-btn" onclick="triggerSOS()">
+                    <i class="fas fa-exclamation-triangle"></i> SOS
+                </button>
+                <div class="user-profile" onclick="toggleProfileMenu()">
+                    <img src="https://via.placeholder.com/40" alt="Profile">
+                    <span id="userName">Student Name</span>
+                </div>
+            </div>
+        </nav>
+
+        <div class="dashboard-layout">
+            <aside class="sidebar">
+                <div class="sidebar-menu">
+                    <a href="#" class="menu-item active" onclick="showSection('home')">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" class="menu-item" onclick="showSection('digitalId')">
+                        <i class="fas fa-id-card"></i>
+                        <span>Digital ID</span>
+                    </a>
+                    <a href="#" class="menu-item" onclick="showSection('assignments')">
+                        <i class="fas fa-tasks"></i>
+                        <span>Assignments</span>
+                    </a>
+                    <a href="#" class="menu-item" onclick="showSection('feePayment')">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Fee Payment</span>
+                    </a>
+                    <a href="#" class="menu-item" onclick="showSection('exams')">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Exams & Results</span>
+                    </a>
+                    <a href="#" class="menu-item" onclick="showSection('library')">
+                        <i class="fas fa-book"></i>
+                        <span>E-Library</span>
+                    </a>
+                    <a href="#" class="menu-item" onclick="showSection('scholarships')">
+                        <i class="fas fa-award"></i>
+                        <span>Scholarships</span>
+                    </a>
+                    <a href="#" class="menu-item" onclick="showSection('internships')">
+                        <i class="fas fa-briefcase"></i>
+                        <span>Internships</span>
+                    </a>
+                    <a href="#" class="menu-item" onclick="showSection('forum')">
+                        <i class="fas fa-comments"></i>
+                        <span>Forum</span>
+                    </a>
+                    <a href="#" class="menu-item" onclick="showSection('hostel')">
+                        <i class="fas fa-bed"></i>
+                        <span>Hostel</span>
+                    </a>
+                    <a href="#" class="menu-item" onclick="showSection('canteen')">
+                        <i class="fas fa-utensils"></i>
+                        <span>Canteen</span>
+                    </a>
+                    <a href="#" class="menu-item" onclick="showSection('clubs')">
+                        <i class="fas fa-users"></i>
+                        <span>Clubs</span>
+                    </a>
+                    <a href="#" class="menu-item" onclick="showSection('talent')">
+                        <i class="fas fa-video"></i>
+                        <span>Talent Zone</span>
+                    </a>
+                    <a href="#" class="menu-item" onclick="showSection('busTracker')">
+                        <i class="fas fa-bus"></i>
+                        <span>Bus Tracker</span>
+                    </a>
+                    <a href="#" class="menu-item" onclick="showSection('campusMap')">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <span>Campus Map</span>
+                    </a>
+                    <a href="#" class="menu-item" onclick="showSection('complaints')">
+                        <i class="fas fa-flag"></i>
+                        <span>Complaints</span>
+                    </a>
+                    <a href="#" class="menu-item" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </aside>
+
+            <main class="main-content">
+                <!-- Home Section -->
+                <section id="homeSection" class="content-section active">
+                    <div class="section-header">
+                        <h2>Dashboard</h2>
+                        <div class="weather-widget" id="weatherWidget">
+                            <i class="fas fa-cloud-sun"></i>
+                            <span>Loading weather...</span>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-tasks"></i>
+                            <div>
+                                <h3>5</h3>
+                                <p>Pending Assignments</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-calendar-check"></i>
+                            <div>
+                                <h3>85%</h3>
+                                <p>Attendance</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-star"></i>
+                            <div>
+                                <h3>8.5</h3>
+                                <p>CGPA</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-money-bill"></i>
+                            <div>
+                                <h3>$0</h3>
+                                <p>Dues Pending</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-8">
+                            <div class="chart-container">
+                                <h3><i class="fas fa-chart-bar"></i> Performance Analytics</h3>
+                                <div class="chart-wrapper">
+                                    <div class="chart-bars">
+                                        <div class="chart-bar" style="height: 70%; background: var(--primary-color);">
+                                            <span class="bar-label">Math</span>
+                                            <span class="bar-value">85%</span>
+                                        </div>
+                                        <div class="chart-bar" style="height: 90%; background: var(--accent-color);">
+                                            <span class="bar-label">Science</span>
+                                            <span class="bar-value">92%</span>
+                                        </div>
+                                        <div class="chart-bar" style="height: 60%; background: var(--primary-color);">
+                                            <span class="bar-label">English</span>
+                                            <span class="bar-value">78%</span>
+                                        </div>
+                                        <div class="chart-bar" style="height: 80%; background: var(--accent-color);">
+                                            <span class="bar-label">History</span>
+                                            <span class="bar-value">88%</span>
+                                        </div>
+                                        <div class="chart-bar" style="height: 95%; background: var(--primary-color);">
+                                            <span class="bar-label">CS</span>
+                                            <span class="bar-value">96%</span>
+                                        </div>
+                                    </div>
+                                    <div class="chart-legend">
+                                        <div class="legend-item">
+                                            <div class="legend-color" style="background: var(--primary-color);"></div>
+                                            <span>Current Semester</span>
+                                        </div>
+                                        <div class="legend-item">
+                                            <div class="legend-color" style="background: var(--accent-color);"></div>
+                                            <span>Last Semester</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="recent-activity">
+                                <h3><i class="fas fa-history"></i> Recent Activity</h3>
+                                <ul class="activity-list">
+                                    <li class="activity-item">
+                                        <div class="activity-icon">
+                                            <i class="fas fa-file-upload"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <div class="activity-title">Assignment submitted: Data Structures</div>
+                                            <div class="activity-time">2 hours ago</div>
+                                        </div>
+                                    </li>
+                                    <li class="activity-item">
+                                        <div class="activity-icon">
+                                            <i class="fas fa-credit-card"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <div class="activity-title">Fee payment completed</div>
+                                            <div class="activity-time">1 day ago</div>
+                                        </div>
+                                    </li>
+                                    <li class="activity-item">
+                                        <div class="activity-icon">
+                                            <i class="fas fa-book"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <div class="activity-title">E-Library resource accessed</div>
+                                            <div class="activity-time">2 days ago</div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="notice-board">
+                                <h3><i class="fas fa-bullhorn"></i> Notice Board</h3>
+                                <div class="notices">
+                                    <div class="notice-item">
+                                        <span class="notice-date">Dec 5, 2025</span>
+                                        <p>Annual Tech Fest - Register Now!</p>
+                                    </div>
+                                    <div class="notice-item">
+                                        <span class="notice-date">Dec 4, 2025</span>
+                                        <p>Mid-term exam schedule released</p>
+                                    </div>
+                                    <div class="notice-item">
+                                        <span class="notice-date">Dec 1, 2025</span>
+                                        <p>Scholarship applications open</p>
+                                    </div>
+                                    <div class="notice-item">
+                                        <span class="notice-date">Nov 28, 2025</span>
+                                        <p>Campus Wi-Fi upgrade scheduled</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Digital ID Section -->
+                <section id="digitalIdSection" class="content-section"></section>
+                <!-- Other sections will be populated dynamically -->
+                <section id="assignmentsSection" class="content-section"></section>
+                <section id="feePaymentSection" class="content-section"></section>
+                <section id="examsSection" class="content-section"></section>
+                <section id="librarySection" class="content-section"></section>
+                <section id="scholarshipsSection" class="content-section"></section>
+                <section id="internshipsSection" class="content-section"></section>
+                <section id="forumSection" class="content-section"></section>
+                <section id="hostelSection" class="content-section"></section>
+                <section id="canteenSection" class="content-section"></section>
+                <section id="clubsSection" class="content-section"></section>
+                <section id="talentSection" class="content-section"></section>
+                <section id="busTrackerSection" class="content-section"></section>
+                <section id="campusMapSection" class="content-section"></section>
+                <section id="complaintsSection" class="content-section"></section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Faculty Dashboard -->
+    <div id="facultyDashboard" class="page dashboard"></div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="page dashboard"></div>
+
+    <!-- AI Chatbot -->
+    <div class="chatbot-container" id="chatbot">
+        <div class="chatbot-header" onclick="toggleChatbot()">
+            <i class="fas fa-robot"></i>
+            <span>AI Assistant</span>
+        </div>
+        <div class="chatbot-body" id="chatbotBody">
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Ask me anything...">
+                <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="app.js"></script>
+    <script src="faculty.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

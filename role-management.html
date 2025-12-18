@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Management System - Role Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="page dashboard">
+        <nav class="navbar">
+            <div class="nav-left">
+                <i class="fas fa-user-shield"></i>
+                <h2>Admin Portal</h2>
+            </div>
+            <div class="nav-right">
+                <button onclick="toggleTheme()" class="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="language-selector">
+                    <select onchange="changeLanguage(this.value)">
+                        <option value="en">English</option>
+                        <option value="es">Español</option>
+                        <option value="fr">Français</option>
+                        <option value="hi">हिंदी</option>
+                    </select>
+                </div>
+                <div class="user-profile">
+                    <img src="https://via.placeholder.com/40" alt="Profile">
+                    <span id="adminName">Admin User</span>
+                </div>
+            </div>
+        </nav>
+        
+        <div class="dashboard-layout">
+            <aside class="sidebar">
+                <div class="sidebar-menu">
+                    <a href="admin-dashboard.html" class="menu-item">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="user-management.html" class="menu-item">
+                        <i class="fas fa-users-cog"></i>
+                        <span>User Management</span>
+                    </a>
+                    <a href="role-management.html" class="menu-item active">
+                        <i class="fas fa-user-lock"></i>
+                        <span>Role Management</span>
+                    </a>
+                    <a href="reports.html" class="menu-item">
+                        <i class="fas fa-file-export"></i>
+                        <span>Reports</span>
+                    </a>
+                    <a href="activity-logs.html" class="menu-item">
+                        <i class="fas fa-history"></i>
+                        <span>Activity Logs</span>
+                    </a>
+                    <a href="notice-board.html" class="menu-item">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>Notice Board</span>
+                    </a>
+                    <a href="events.html" class="menu-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Events</span>
+                    </a>
+                    <a href="course-management.html" class="menu-item">
+                        <i class="fas fa-book"></i>
+                        <span>Course Management</span>
+                    </a>
+                    <a href="assignment-management.html" class="menu-item">
+                        <i class="fas fa-tasks"></i>
+                        <span>Assignment Management</span>
+                    </a>
+                    <a href="certificates.html" class="menu-item">
+                        <i class="fas fa-certificate"></i>
+                        <span>Certificates</span>
+                    </a>
+                    <a href="index.html" class="menu-item" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </aside>
+            
+            <main class="main-content">
+                <section id="adminRolesSection" class="content-section active">
+                    <h2><i class="fas fa-user-lock"></i> Role Management</h2>
+                    
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <h3>System Roles</h3>
+                            <button class="btn-primary" onclick="createRole()">
+                                <i class="fas fa-plus"></i> Create New Role
+                            </button>
+                        </div>
+                        
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Role Name</th>
+                                    <th>Description</th>
+                                    <th>Users</th>
+                                    <th>Permissions</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Student</td>
+                                    <td>Regular student user</td>
+                                    <td>1,250</td>
+                                    <td>
+                                        <button class="btn-secondary" onclick="viewPermissions('student')">View</button>
+                                    </td>
+                                    <td>
+                                        <button class="btn-secondary" onclick="editRolePermissions('student')">Edit</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Faculty</td>
+                                    <td>Teaching staff member</td>
+                                    <td>85</td>
+                                    <td>
+                                        <button class="btn-secondary" onclick="viewPermissions('faculty')">View</button>
+                                    </td>
+                                    <td>
+                                        <button class="btn-secondary" onclick="editRolePermissions('faculty')">Edit</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Admin</td>
+                                    <td>System administrator</td>
+                                    <td>5</td>
+                                    <td>
+                                        <button class="btn-secondary" onclick="viewPermissions('admin')">View</button>
+                                    </td>
+                                    <td>
+                                        <button class="btn-secondary" onclick="editRolePermissions('admin')">Edit</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+    <script>
+        // Initialize admin dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeAdmin();
+        });
+        
+        // View permissions function
+        function viewPermissions(role) {
+            // In a real implementation, this would show the permissions for the role
+            alert(`Viewing permissions for ${role} role\n\nIn a real implementation, this would show a detailed list of permissions.`);
+        }
+        
+        // Edit role permissions function
+        function editRolePermissions(role) {
+            // In a real implementation, this would open a permission editor
+            alert(`Editing permissions for ${role} role\n\nIn a real implementation, this would open a permission editor.`);
+        }
+        
+        // Create role function
+        function createRole() {
+            // In a real implementation, this would open a role creation form
+            alert(`Creating new role\n\nIn a real implementation, this would open a role creation form.`);
+        }
+    </script>
+</body>
+</html>

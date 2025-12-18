@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Management System - Fee Payment</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Student Dashboard -->
+    <div id="studentDashboard" class="page dashboard">
+        <nav class="navbar navbar-dark">
+            <div class="nav-left">
+                <i class="fas fa-graduation-cap"></i>
+                <h2>CMS Portal</h2>
+            </div>
+            <div class="nav-right">
+                <button onclick="toggleTheme()" class="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="language-selector">
+                    <select onchange="changeLanguage(this.value)">
+                        <option value="en">English</option>
+                        <option value="es">Español</option>
+                        <option value="fr">Français</option>
+                        <option value="hi">हिंदी</option>
+                    </select>
+                </div>
+                <button class="emergency-btn" onclick="triggerSOS()">
+                    <i class="fas fa-exclamation-triangle"></i> SOS
+                </button>
+                <div class="user-profile" onclick="toggleProfileMenu()">
+                    <img src="https://via.placeholder.com/40" alt="Profile">
+                    <span id="userName">Student Name</span>
+                </div>
+            </div>
+        </nav>
+
+        <div class="dashboard-layout">
+            <aside class="sidebar">
+                <div class="sidebar-menu">
+                    <a href="student-dashboard.html" class="menu-item">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="digital-id.html" class="menu-item">
+                        <i class="fas fa-id-card"></i>
+                        <span>Digital ID</span>
+                    </a>
+                    <a href="assignments.html" class="menu-item">
+                        <i class="fas fa-tasks"></i>
+                        <span>Assignments</span>
+                    </a>
+                    <a href="fee-payment.html" class="menu-item active">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Fee Payment</span>
+                    </a>
+                    <a href="exams-results.html" class="menu-item">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Exams & Results</span>
+                    </a>
+                    <a href="e-library.html" class="menu-item">
+                        <i class="fas fa-book"></i>
+                        <span>E-Library</span>
+                    </a>
+                    <a href="scholarships.html" class="menu-item">
+                        <i class="fas fa-award"></i>
+                        <span>Scholarships</span>
+                    </a>
+                    <a href="internships.html" class="menu-item">
+                        <i class="fas fa-briefcase"></i>
+                        <span>Internships</span>
+                    </a>
+                    <a href="forum.html" class="menu-item">
+                        <i class="fas fa-comments"></i>
+                        <span>Forum</span>
+                    </a>
+                    <a href="hostel.html" class="menu-item">
+                        <i class="fas fa-bed"></i>
+                        <span>Hostel</span>
+                    </a>
+                    <a href="canteen.html" class="menu-item">
+                        <i class="fas fa-utensils"></i>
+                        <span>Canteen</span>
+                    </a>
+                    <a href="clubs.html" class="menu-item">
+                        <i class="fas fa-users"></i>
+                        <span>Clubs</span>
+                    </a>
+                    <a href="talent-zone.html" class="menu-item">
+                        <i class="fas fa-video"></i>
+                        <span>Talent Zone</span>
+                    </a>
+                    <a href="bus-tracker.html" class="menu-item">
+                        <i class="fas fa-bus"></i>
+                        <span>Bus Tracker</span>
+                    </a>
+                    <a href="campus-map.html" class="menu-item">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <span>Campus Map</span>
+                    </a>
+                    <a href="complaints.html" class="menu-item">
+                        <i class="fas fa-flag"></i>
+                        <span>Complaints</span>
+                    </a>
+                    <a href="index.html" class="menu-item" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </aside>
+
+            <main class="main-content">
+                <!-- Fee Payment Section -->
+                <section id="feePaymentSection" class="content-section active">
+                    <div class="section-header">
+                        <h2><i class="fas fa-credit-card"></i> Fee Payment</h2>
+                        <button class="btn-primary" onclick="downloadReceipt()">
+                            <i class="fas fa-download"></i> Download Receipt
+                        </button>
+                    </div>
+
+                    <div class="card">
+                        <h3>Fee Summary</h3>
+                        <div class="fee-summary">
+                            <div class="fee-item">
+                                <span>Tuition Fee</span>
+                                <span>$2,500.00</span>
+                            </div>
+                            <div class="fee-item">
+                                <span>Library Fee</span>
+                                <span>$100.00</span>
+                            </div>
+                            <div class="fee-item">
+                                <span>Laboratory Fee</span>
+                                <span>$200.00</span>
+                            </div>
+                            <div class="fee-item">
+                                <span>Hostel Fee</span>
+                                <span>$1,200.00</span>
+                            </div>
+                            <div class="fee-item">
+                                <span>Transportation Fee</span>
+                                <span>$300.00</span>
+                            </div>
+                            <div class="fee-total">
+                                <span>Total Amount</span>
+                                <span>$4,300.00</span>
+                            </div>
+                            <div class="fee-paid">
+                                <span>Paid Amount</span>
+                                <span>$2,500.00</span>
+                            </div>
+                            <div class="fee-due">
+                                <span>Due Amount</span>
+                                <span>$1,800.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Payment Methods</h3>
+                        <div class="payment-methods">
+                            <div class="payment-method" onclick="selectPaymentMethod('card')">
+                                <i class="fas fa-credit-card"></i>
+                                <span>Credit/Debit Card</span>
+                            </div>
+                            <div class="payment-method" onclick="selectPaymentMethod('bank')">
+                                <i class="fas fa-university"></i>
+                                <span>Bank Transfer</span>
+                            </div>
+                            <div class="payment-method" onclick="selectPaymentMethod('paypal')">
+                                <i class="fab fa-paypal"></i>
+                                <span>PayPal</span>
+                            </div>
+                            <div class="payment-method" onclick="selectPaymentMethod('upi')">
+                                <i class="fas fa-mobile-alt"></i>
+                                <span>UPI</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Payment History</h3>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Receipt</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Nov 15, 2025</td>
+                                    <td>Semester Fee</td>
+                                    <td>$2,500.00</td>
+                                    <td><span class="badge badge-success">Paid</span></td>
+                                    <td><button class="btn-secondary"><i class="fas fa-receipt"></i></button></td>
+                                </tr>
+                                <tr>
+                                    <td>Oct 10, 2025</td>
+                                    <td>Library Membership</td>
+                                    <td>$100.00</td>
+                                    <td><span class="badge badge-success">Paid</span></td>
+                                    <td><button class="btn-secondary"><i class="fas fa-receipt"></i></button></td>
+                                </tr>
+                                <tr>
+                                    <td>Sep 5, 2025</td>
+                                    <td>Admission Fee</td>
+                                    <td>$500.00</td>
+                                    <td><span class="badge badge-success">Paid</span></td>
+                                    <td><button class="btn-secondary"><i class="fas fa-receipt"></i></button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Initialize fee payment page
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+        });
+
+        function selectPaymentMethod(method) {
+            alert(`Selected payment method: ${method}`);
+            // In a real implementation, this would open the payment form for the selected method
+        }
+
+        function downloadReceipt() {
+            alert("Downloading receipt...");
+            // In a real implementation, this would generate and download a receipt
+        }
+    </script>
+</body>
+</html>

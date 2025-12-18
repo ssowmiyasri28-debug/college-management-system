@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internships - College Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>College Management System</h1>
+            </div>
+            <div class="user-info">
+                <span>Welcome, Student</span>
+                <button class="btn-secondary" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="sidebar">
+            <ul class="nav-menu">
+                <li><a href="index.html" class="menu-item"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="digital-id.html" class="menu-item"><i class="fas fa-id-card"></i> Digital ID</a></li>
+                <li><a href="assignments.html" class="menu-item"><i class="fas fa-tasks"></i> Assignments</a></li>
+                <li><a href="fee-payment.html" class="menu-item"><i class="fas fa-money-bill-wave"></i> Fee Payment</a></li>
+                <li><a href="internships.html" class="menu-item active"><i class="fas fa-briefcase"></i> Internships</a></li>
+                <li><a href="certificates.html" class="menu-item"><i class="fas fa-certificate"></i> Certificates</a></li>
+                <li><a href="events.html" class="menu-item"><i class="fas fa-calendar-alt"></i> Events</a></li>
+                <li><a href="notice-board.html" class="menu-item"><i class="fas fa-bullhorn"></i> Notice Board</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <section id="internshipsSection" class="content-section active">
+                <h2><i class="fas fa-briefcase"></i> Internship & Job Portal</h2>
+                
+                <div class="card">
+                    <div class="form-group">
+                        <input type="text" placeholder="Search internships, jobs..." onkeyup="searchJobs(this.value)">
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" onchange="toggleAlerts(this.checked)">
+                            Enable job alerts via email
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Featured Opportunities</h3>
+                    <div class="job-list">
+                        <div class="job-item card">
+                            <h4>Software Engineer Intern</h4>
+                            <p><strong>Company:</strong> Tech Corp</p>
+                            <p><strong>Location:</strong> Remote</p>
+                            <p><strong>Duration:</strong> 6 months</p>
+                            <p><strong>Stipend:</strong> $1,000/month</p>
+                            <button class="btn-primary" onclick="applyJob('JOB001')">Apply</button>
+                        </div>
+                        
+                        <div class="job-item card">
+                            <h4>Data Science Intern</h4>
+                            <p><strong>Company:</strong> Analytics Pro</p>
+                            <p><strong>Location:</strong> New York, NY</p>
+                            <p><strong>Duration:</strong> 3 months</p>
+                            <p><strong>Stipend:</strong> $1,200/month</p>
+                            <button class="btn-primary" onclick="applyJob('JOB002')">Apply</button>
+                        </div>
+                        
+                        <div class="job-item card">
+                            <h4>Marketing Intern</h4>
+                            <p><strong>Company:</strong> Brand Solutions Inc.</p>
+                            <p><strong>Location:</strong> Chicago, IL</p>
+                            <p><strong>Duration:</strong> 4 months</p>
+                            <p><strong>Stipend:</strong> $800/month</p>
+                            <button class="btn-primary" onclick="applyJob('JOB003')">Apply</button>
+                        </div>
+                        
+                        <div class="job-item card">
+                            <h4>UX/UI Designer Intern</h4>
+                            <p><strong>Company:</strong> Creative Designs Co.</p>
+                            <p><strong>Location:</strong> San Francisco, CA</p>
+                            <p><strong>Duration:</strong> 6 months</p>
+                            <p><strong>Stipend:</strong> $900/month</p>
+                            <button class="btn-primary" onclick="applyJob('JOB004')">Apply</button>
+                        </div>
+                        
+                        <div class="job-item card">
+                            <h4>Finance Analyst Intern</h4>
+                            <p><strong>Company:</strong> Global Investments</p>
+                            <p><strong>Location:</strong> Boston, MA</p>
+                            <p><strong>Duration:</strong> 3 months</p>
+                            <p><strong>Stipend:</strong> $1,100/month</p>
+                            <button class="btn-primary" onclick="applyJob('JOB005')">Apply</button>
+                        </div>
+                        
+                        <div class="job-item card">
+                            <h4>Research Assistant</h4>
+                            <p><strong>Company:</strong> University Research Lab</p>
+                            <p><strong>Location:</strong> Los Angeles, CA</p>
+                            <p><strong>Duration:</strong> 6 months</p>
+                            <p><strong>Stipend:</strong> $750/month</p>
+                            <button class="btn-primary" onclick="applyJob('JOB006')">Apply</button>
+                        </div>
+                        
+                        <div class="job-item card">
+                            <h4>Content Writer Intern</h4>
+                            <p><strong>Company:</strong> Media Group Ltd.</p>
+                            <p><strong>Location:</strong> Remote</p>
+                            <p><strong>Duration:</strong> 3 months</p>
+                            <p><strong>Stipend:</strong> $600/month</p>
+                            <button class="btn-primary" onclick="applyJob('JOB007')">Apply</button>
+                        </div>
+                        
+                        <div class="job-item card">
+                            <h4>Business Development Intern</h4>
+                            <p><strong>Company:</strong> Startup Ventures</p>
+                            <p><strong>Location:</strong> Austin, TX</p>
+                            <p><strong>Duration:</strong> 4 months</p>
+                            <p><strong>Stipend:</strong> $850/month</p>
+                            <button class="btn-primary" onclick="applyJob('JOB008')">Apply</button>
+                        </div>
+                        
+                        <div class="job-item card">
+                            <h4>HR Intern</h4>
+                            <p><strong>Company:</strong> PeopleFirst Corp</p>
+                            <p><strong>Location:</strong> Seattle, WA</p>
+                            <p><strong>Duration:</strong> 3 months</p>
+                            <p><strong>Stipend:</strong> $700/month</p>
+                            <button class="btn-primary" onclick="applyJob('JOB009')">Apply</button>
+                        </div>
+                        
+                        <div class="job-item card">
+                            <h4>Operations Intern</h4>
+                            <p><strong>Company:</strong> Logistics Plus</p>
+                            <p><strong>Location:</strong> Remote</p>
+                            <p><strong>Duration:</strong> 6 months</p>
+                            <p><strong>Stipend:</strong> $950/month</p>
+                            <button class="btn-primary" onclick="applyJob('JOB010')">Apply</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Quick Apply Section</h3>
+                    <p>Can't find what you're looking for? Submit your resume and we'll match you with relevant opportunities.</p>
+                    <button class="btn-primary" onclick="quickApply()">Quick Apply</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        function searchJobs(query) {
+            console.log('Searching jobs:', query);
+        }
+
+        function toggleAlerts(enabled) {
+            alert(enabled ? 'Job alerts enabled' : 'Job alerts disabled');
+        }
+
+        function applyJob(id) {
+            // In a real implementation, this would open a job application form
+            // with validation for resume, cover letter, and other required documents
+            alert('Application form for ' + id + '\n\nForm will include:\n- Personal information\n- Educational background\n- Work experience\n- Skills assessment\n- Document uploads');
+        }
+
+        function quickApply() {
+            alert('Quick apply form opened\n\nForm will include:\n- Resume upload\n- Skills selection\n- Preferences\n- Availability');
+        }
+
+        function logout() {
+            // Simple logout simulation
+            alert('Logged out successfully');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

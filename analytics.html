@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Management System - Class Analytics</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Faculty Dashboard -->
+    <div id="facultyDashboard" class="page dashboard">
+        <nav class="navbar">
+            <div class="nav-left">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <h2>Faculty Portal</h2>
+            </div>
+            <div class="nav-right">
+                <button onclick="toggleTheme()" class="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="language-selector">
+                    <select onchange="changeLanguage(this.value)">
+                        <option value="en">English</option>
+                        <option value="es">Español</option>
+                        <option value="fr">Français</option>
+                        <option value="hi">हिंदी</option>
+                    </select>
+                </div>
+                <div class="user-profile">
+                    <img src="https://via.placeholder.com/40" alt="Profile">
+                    <span id="facultyName">Faculty User</span>
+                </div>
+            </div>
+        </nav>
+        
+        <div class="dashboard-layout">
+            <aside class="sidebar">
+                <div class="sidebar-menu">
+                    <a href="faculty-dashboard.html" class="menu-item">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="qr-attendance.html" class="menu-item">
+                        <i class="fas fa-qrcode"></i>
+                        <span>QR Attendance</span>
+                    </a>
+                    <a href="grading.html" class="menu-item">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Grading</span>
+                    </a>
+                    <a href="announcements.html" class="menu-item">
+                        <i class="fas fa-bullhorn"></i>
+                        <span>Announcements</span>
+                    </a>
+                    <a href="analytics.html" class="menu-item active">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Class Analytics</span>
+                    </a>
+                    <a href="content-upload.html" class="menu-item">
+                        <i class="fas fa-upload"></i>
+                        <span>Content Upload</span>
+                    </a>
+                    <a href="index.html" class="menu-item" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </aside>
+            
+            <main class="main-content">
+                <section id="facultyAnalyticsSection" class="content-section active">
+                    <h2><i class="fas fa-chart-bar"></i> Class Analytics</h2>
+                    
+                    <div class="card">
+                        <h3>Select Class for Analysis</h3>
+                        <div class="form-group">
+                            <label>Select Class</label>
+                            <select id="classSelect" onchange="loadAnalytics()">
+                                <option value="DS301">Data Structures - CSE-3A</option>
+                                <option value="AL301">Algorithms - CSE-3B</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <h3>60</h3>
+                                <p>Total Students</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-calendar-check"></i>
+                            <div>
+                                <h3>85%</h3>
+                                <p>Average Attendance</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-graduation-cap"></i>
+                            <div>
+                                <h3>78%</h3>
+                                <p>Average Grade</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-tasks"></i>
+                            <div>
+                                <h3>12</h3>
+                                <p>Assignments Given</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Attendance Trends</h3>
+                        <div class="chart-container">
+                            <canvas id="attendanceChart" height="300"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Grade Distribution</h3>
+                        <div class="chart-container">
+                            <canvas id="gradeChart" height="300"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Performance Insights</h3>
+                        <div class="insights-grid">
+                            <div class="insight-card">
+                                <h4><i class="fas fa-arrow-up" style="color: var(--success-color)"></i> Top Performers</h4>
+                                <p>5 students with grades above 90%</p>
+                            </div>
+                            <div class="insight-card">
+                                <h4><i class="fas fa-arrow-down" style="color: var(--danger-color)"></i> At-Risk Students</h4>
+                                <p>3 students with grades below 60%</p>
+                            </div>
+                            <div class="insight-card">
+                                <h4><i class="fas fa-user-graduate"></i> Improvement Needed</h4>
+                                <p>15 students showing declining performance</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="faculty.js"></script>
+    <script>
+        // Initialize faculty dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeFaculty();
+            // Load initial analytics
+            loadAnalytics();
+        });
+        
+        // Load analytics function
+        function loadAnalytics() {
+            const classSelect = document.getElementById('classSelect').value;
+            
+            if (!classSelect) {
+                alert('Please select a class');
+                return;
+            }
+            
+            // In a real implementation, this would load analytics data from faculty.js
+            console.log(`Loading analytics for class ${classSelect}`);
+        }
+    </script>
+</body>
+</html>

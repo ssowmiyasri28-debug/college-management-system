@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Management System - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Student Dashboard -->
+    <div id="studentDashboard" class="page dashboard">
+        <nav class="navbar navbar-dark">
+            <div class="nav-left">
+                <i class="fas fa-graduation-cap"></i>
+                <h2>CMS Portal</h2>
+            </div>
+            <div class="nav-right">
+                <button onclick="toggleTheme()" class="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="language-selector">
+                    <select onchange="changeLanguage(this.value)">
+                        <option value="en">English</option>
+                        <option value="es">Español</option>
+                        <option value="fr">Français</option>
+                        <option value="hi">हिंदी</option>
+                    </select>
+                </div>
+                <button class="emergency-btn" onclick="triggerSOS()">
+                    <i class="fas fa-exclamation-triangle"></i> SOS
+                </button>
+                <div class="user-profile" onclick="toggleProfileMenu()">
+                    <img src="https://via.placeholder.com/40" alt="Profile">
+                    <span id="userName">Student Name</span>
+                </div>
+            </div>
+        </nav>
+
+        <div class="dashboard-layout">
+            <aside class="sidebar">
+                <div class="sidebar-menu">
+                    <a href="student-dashboard.html" class="menu-item active">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="digital-id.html" class="menu-item">
+                        <i class="fas fa-id-card"></i>
+                        <span>Digital ID</span>
+                    </a>
+                    <a href="assignments.html" class="menu-item">
+                        <i class="fas fa-tasks"></i>
+                        <span>Assignments</span>
+                    </a>
+                    <a href="fee-payment.html" class="menu-item">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Fee Payment</span>
+                    </a>
+                    <a href="exams-results.html" class="menu-item">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Exams & Results</span>
+                    </a>
+                    <a href="e-library.html" class="menu-item">
+                        <i class="fas fa-book"></i>
+                        <span>E-Library</span>
+                    </a>
+                    <a href="scholarships.html" class="menu-item">
+                        <i class="fas fa-award"></i>
+                        <span>Scholarships</span>
+                    </a>
+                    <a href="internships.html" class="menu-item">
+                        <i class="fas fa-briefcase"></i>
+                        <span>Internships</span>
+                    </a>
+                    <a href="forum.html" class="menu-item">
+                        <i class="fas fa-comments"></i>
+                        <span>Forum</span>
+                    </a>
+                    <a href="hostel.html" class="menu-item">
+                        <i class="fas fa-bed"></i>
+                        <span>Hostel</span>
+                    </a>
+                    <a href="canteen.html" class="menu-item">
+                        <i class="fas fa-utensils"></i>
+                        <span>Canteen</span>
+                    </a>
+                    <a href="clubs.html" class="menu-item">
+                        <i class="fas fa-users"></i>
+                        <span>Clubs</span>
+                    </a>
+                    <a href="talent-zone.html" class="menu-item">
+                        <i class="fas fa-video"></i>
+                        <span>Talent Zone</span>
+                    </a>
+                    <a href="bus-tracker.html" class="menu-item">
+                        <i class="fas fa-bus"></i>
+                        <span>Bus Tracker</span>
+                    </a>
+                    <a href="campus-map.html" class="menu-item">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <span>Campus Map</span>
+                    </a>
+                    <a href="complaints.html" class="menu-item">
+                        <i class="fas fa-flag"></i>
+                        <span>Complaints</span>
+                    </a>
+                    <a href="index.html" class="menu-item" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </aside>
+
+            <main class="main-content">
+                <!-- Home Section -->
+                <section id="homeSection" class="content-section active">
+                    <div class="section-header">
+                        <h2>Dashboard</h2>
+                        <div class="weather-widget" id="weatherWidget">
+                            <i class="fas fa-cloud-sun"></i>
+                            <span>Loading weather...</span>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-tasks"></i>
+                            <div>
+                                <h3>5</h3>
+                                <p>Pending Assignments</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-calendar-check"></i>
+                            <div>
+                                <h3>85%</h3>
+                                <p>Attendance</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-credit-card"></i>
+                            <div>
+                                <h3>$0</h3>
+                                <p>Outstanding Fees</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-book"></i>
+                            <div>
+                                <h3>3</h3>
+                                <p>Library Books</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <h3>Attendance Overview</h3>
+                        <div class="chart-wrapper">
+                            <div class="chart-bars">
+                                <div class="chart-bar" style="height: 70%; background: var(--primary-color);">
+                                    <span class="bar-value">70%</span>
+                                    <span class="bar-label">Mon</span>
+                                </div>
+                                <div class="chart-bar" style="height: 85%; background: var(--primary-color);">
+                                    <span class="bar-value">85%</span>
+                                    <span class="bar-label">Tue</span>
+                                </div>
+                                <div class="chart-bar" style="height: 60%; background: var(--primary-color);">
+                                    <span class="bar-value">60%</span>
+                                    <span class="bar-label">Wed</span>
+                                </div>
+                                <div class="chart-bar" style="height: 90%; background: var(--primary-color);">
+                                    <span class="bar-value">90%</span>
+                                    <span class="bar-label">Thu</span>
+                                </div>
+                                <div class="chart-bar" style="height: 75%; background: var(--primary-color);">
+                                    <span class="bar-value">75%</span>
+                                    <span class="bar-label">Fri</span>
+                                </div>
+                            </div>
+                            <div class="chart-legend">
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background: var(--primary-color);"></div>
+                                    <span>Attendance Rate</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-activity">
+                        <h3>Recent Activity</h3>
+                        <ul class="activity-list">
+                            <li class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-file-upload"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-title">Assignment Submitted</div>
+                                    <div class="activity-desc">Data Structures assignment submitted successfully</div>
+                                    <div class="activity-time">2 hours ago</div>
+                                </div>
+                            </li>
+                            <li class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-book"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-title">Library Book Issued</div>
+                                    <div class="activity-desc">Introduction to Algorithms issued for 14 days</div>
+                                    <div class="activity-time">1 day ago</div>
+                                </div>
+                            </li>
+                            <li class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-credit-card"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-title">Fee Payment</div>
+                                    <div class="activity-desc">Semester fee payment confirmed</div>
+                                    <div class="activity-time">2 days ago</div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="notice-board">
+                        <h3><i class="fas fa-bullhorn"></i> Notice Board</h3>
+                        <div class="notices">
+                            <div class="notice-item">
+                                <span class="notice-date">Dec 5, 2025</span>
+                                <h4>Annual Tech Fest Registration</h4>
+                                <p>Registration for the Annual Tech Fest 2025 is now open. Students from all departments can participate in various technical events.</p>
+                            </div>
+                            <div class="notice-item">
+                                <span class="notice-date">Dec 4, 2025</span>
+                                <h4>Mid-term Exam Schedule</h4>
+                                <p>The mid-term exam schedule for all courses has been finalized. Please check your respective course pages for detailed schedules.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            fetchWeather();
+        });
+    </script>
+</body>
+</html>

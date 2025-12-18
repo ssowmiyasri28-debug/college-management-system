@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Management System - Certificates</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="page dashboard">
+        <nav class="navbar">
+            <div class="nav-left">
+                <i class="fas fa-user-shield"></i>
+                <h2>Admin Portal</h2>
+            </div>
+            <div class="nav-right">
+                <button onclick="toggleTheme()" class="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="language-selector">
+                    <select onchange="changeLanguage(this.value)">
+                        <option value="en">English</option>
+                        <option value="es">Español</option>
+                        <option value="fr">Français</option>
+                        <option value="hi">हिंदी</option>
+                    </select>
+                </div>
+                <div class="user-profile">
+                    <img src="https://via.placeholder.com/40" alt="Profile">
+                    <span id="adminName">Admin User</span>
+                </div>
+            </div>
+        </nav>
+        
+        <div class="dashboard-layout">
+            <aside class="sidebar">
+                <div class="sidebar-menu">
+                    <a href="admin-dashboard.html" class="menu-item">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="user-management.html" class="menu-item">
+                        <i class="fas fa-users-cog"></i>
+                        <span>User Management</span>
+                    </a>
+                    <a href="role-management.html" class="menu-item">
+                        <i class="fas fa-user-lock"></i>
+                        <span>Role Management</span>
+                    </a>
+                    <a href="reports.html" class="menu-item">
+                        <i class="fas fa-file-export"></i>
+                        <span>Reports</span>
+                    </a>
+                    <a href="activity-logs.html" class="menu-item">
+                        <i class="fas fa-history"></i>
+                        <span>Activity Logs</span>
+                    </a>
+                    <a href="notice-board.html" class="menu-item">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>Notice Board</span>
+                    </a>
+                    <a href="events.html" class="menu-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Events</span>
+                    </a>
+                    <a href="course-management.html" class="menu-item">
+                        <i class="fas fa-book"></i>
+                        <span>Course Management</span>
+                    </a>
+                    <a href="assignment-management.html" class="menu-item">
+                        <i class="fas fa-tasks"></i>
+                        <span>Assignment Management</span>
+                    </a>
+                    <a href="certificates.html" class="menu-item active">
+                        <i class="fas fa-certificate"></i>
+                        <span>Certificates</span>
+                    </a>
+                    <a href="index.html" class="menu-item" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </aside>
+            
+            <main class="main-content">
+                <section id="adminCertificatesSection" class="content-section active">
+                    <h2><i class="fas fa-certificate"></i> Certificate Generator</h2>
+                    
+                    <div class="card">
+                        <h3>Generate New Certificate</h3>
+                        <div class="form-group">
+                            <label>Certificate Type</label>
+                            <select id="certificateType">
+                                <option value="completion">Course Completion</option>
+                                <option value="achievement">Achievement</option>
+                                <option value="participation">Participation</option>
+                                <option value="excellence">Excellence Award</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Student ID</label>
+                            <input type="text" id="studentId" placeholder="Enter student ID">
+                        </div>
+                        <div class="form-group">
+                            <label>Student Name</label>
+                            <input type="text" id="studentName" placeholder="Enter student name">
+                        </div>
+                        <div class="form-group">
+                            <label>Course/Event Name</label>
+                            <input type="text" id="courseName" placeholder="Enter course or event name">
+                        </div>
+                        <div class="form-group">
+                            <label>Date of Completion</label>
+                            <input type="date" id="completionDate">
+                        </div>
+                        <div class="form-group">
+                            <label>Additional Details</label>
+                            <textarea id="certificateDetails" rows="3" placeholder="Enter additional details (optional)"></textarea>
+                        </div>
+                        <button class="btn-primary" onclick="generateCertificate()">
+                            <i class="fas fa-certificate"></i> Generate Certificate
+                        </button>
+                    </div>
+                    
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <h3>Issued Certificates</h3>
+                            <div class="search-box">
+                                <input type="text" placeholder="Search certificates...">
+                                <button><i class="fas fa-search"></i></button>
+                            </div>
+                        </div>
+                        
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Certificate ID</th>
+                                    <th>Student</th>
+                                    <th>Type</th>
+                                    <th>Course/Event</th>
+                                    <th>Date Issued</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>CERT001</td>
+                                    <td>John Doe</td>
+                                    <td><span class="badge badge-info">Completion</span></td>
+                                    <td>Data Structures</td>
+                                    <td>Dec 5, 2025</td>
+                                    <td>
+                                        <button class="btn-secondary" onclick="viewCertificate('CERT001')">View</button>
+                                        <button class="btn-secondary" onclick="downloadCertificate('CERT001')">Download</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>CERT002</td>
+                                    <td>Jane Smith</td>
+                                    <td><span class="badge badge-success">Excellence</span></td>
+                                    <td>Annual Tech Fest</td>
+                                    <td>Dec 3, 2025</td>
+                                    <td>
+                                        <button class="btn-secondary" onclick="viewCertificate('CERT002')">View</button>
+                                        <button class="btn-secondary" onclick="downloadCertificate('CERT002')">Download</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>CERT003</td>
+                                    <td>Robert Brown</td>
+                                    <td><span class="badge badge-warning">Participation</span></td>
+                                    <td>Workshop on AI</td>
+                                    <td>Nov 28, 2025</td>
+                                    <td>
+                                        <button class="btn-secondary" onclick="viewCertificate('CERT003')">View</button>
+                                        <button class="btn-secondary" onclick="downloadCertificate('CERT003')">Download</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+    <script>
+        // Initialize admin dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeAdmin();
+            // Set today's date as default
+            document.getElementById('completionDate').valueAsDate = new Date();
+        });
+        
+        // Generate certificate function
+        function generateCertificate() {
+            const certificateType = document.getElementById('certificateType').value;
+            const studentId = document.getElementById('studentId').value;
+            const studentName = document.getElementById('studentName').value;
+            const courseName = document.getElementById('courseName').value;
+            const completionDate = document.getElementById('completionDate').value;
+            const certificateDetails = document.getElementById('certificateDetails').value;
+            
+            // Validate inputs
+            if (!studentId || !studentName || !courseName || !completionDate) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            if (studentName.length < 3) {
+                alert('Student name must be at least 3 characters long');
+                return;
+            }
+            
+            // In a real implementation, this would generate the certificate
+            alert(`Certificate generated successfully!
+Type: ${certificateType}
+Student: ${studentName}
+Course/Event: ${courseName}
+Date: ${completionDate}
+
+In a real implementation, this would generate and save a printable certificate.`);
+        }
+        
+        // View certificate function
+        function viewCertificate(certificateId) {
+            // In a real implementation, this would open the certificate for viewing
+            alert(`Viewing certificate ${certificateId}\n\nIn a real implementation, this would open the certificate in a viewer.`);
+        }
+        
+        // Download certificate function
+        function downloadCertificate(certificateId) {
+            // In a real implementation, this would download the certificate
+            alert(`Downloading certificate ${certificateId}\n\nIn a real implementation, this would download the certificate file.`);
+        }
+    </script>
+</body>
+</html>

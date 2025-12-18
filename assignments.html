@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Management System - Assignments</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Student Dashboard -->
+    <div id="studentDashboard" class="page dashboard">
+        <nav class="navbar navbar-dark">
+            <div class="nav-left">
+                <i class="fas fa-graduation-cap"></i>
+                <h2>CMS Portal</h2>
+            </div>
+            <div class="nav-right">
+                <button onclick="toggleTheme()" class="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="language-selector">
+                    <select onchange="changeLanguage(this.value)">
+                        <option value="en">English</option>
+                        <option value="es">Español</option>
+                        <option value="fr">Français</option>
+                        <option value="hi">हिंदी</option>
+                    </select>
+                </div>
+                <button class="emergency-btn" onclick="triggerSOS()">
+                    <i class="fas fa-exclamation-triangle"></i> SOS
+                </button>
+                <div class="user-profile" onclick="toggleProfileMenu()">
+                    <img src="https://via.placeholder.com/40" alt="Profile">
+                    <span id="userName">Student Name</span>
+                </div>
+            </div>
+        </nav>
+
+        <div class="dashboard-layout">
+            <aside class="sidebar">
+                <div class="sidebar-menu">
+                    <a href="student-dashboard.html" class="menu-item">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="digital-id.html" class="menu-item">
+                        <i class="fas fa-id-card"></i>
+                        <span>Digital ID</span>
+                    </a>
+                    <a href="assignments.html" class="menu-item active">
+                        <i class="fas fa-tasks"></i>
+                        <span>Assignments</span>
+                    </a>
+                    <a href="fee-payment.html" class="menu-item">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Fee Payment</span>
+                    </a>
+                    <a href="exams-results.html" class="menu-item">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Exams & Results</span>
+                    </a>
+                    <a href="e-library.html" class="menu-item">
+                        <i class="fas fa-book"></i>
+                        <span>E-Library</span>
+                    </a>
+                    <a href="scholarships.html" class="menu-item">
+                        <i class="fas fa-award"></i>
+                        <span>Scholarships</span>
+                    </a>
+                    <a href="internships.html" class="menu-item">
+                        <i class="fas fa-briefcase"></i>
+                        <span>Internships</span>
+                    </a>
+                    <a href="forum.html" class="menu-item">
+                        <i class="fas fa-comments"></i>
+                        <span>Forum</span>
+                    </a>
+                    <a href="hostel.html" class="menu-item">
+                        <i class="fas fa-bed"></i>
+                        <span>Hostel</span>
+                    </a>
+                    <a href="canteen.html" class="menu-item">
+                        <i class="fas fa-utensils"></i>
+                        <span>Canteen</span>
+                    </a>
+                    <a href="clubs.html" class="menu-item">
+                        <i class="fas fa-users"></i>
+                        <span>Clubs</span>
+                    </a>
+                    <a href="talent-zone.html" class="menu-item">
+                        <i class="fas fa-video"></i>
+                        <span>Talent Zone</span>
+                    </a>
+                    <a href="bus-tracker.html" class="menu-item">
+                        <i class="fas fa-bus"></i>
+                        <span>Bus Tracker</span>
+                    </a>
+                    <a href="campus-map.html" class="menu-item">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <span>Campus Map</span>
+                    </a>
+                    <a href="complaints.html" class="menu-item">
+                        <i class="fas fa-flag"></i>
+                        <span>Complaints</span>
+                    </a>
+                    <a href="index.html" class="menu-item" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </aside>
+
+            <main class="main-content">
+                <!-- Assignments Section -->
+                <section id="assignmentsSection" class="content-section active">
+                    <div class="section-header">
+                        <h2><i class="fas fa-tasks"></i> Assignments</h2>
+                        <div class="search-box">
+                            <input type="text" placeholder="Search assignments...">
+                            <button><i class="fas fa-search"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="filters">
+                        <select>
+                            <option>All Courses</option>
+                            <option>Data Structures</option>
+                            <option>Algorithms</option>
+                            <option>Database Systems</option>
+                        </select>
+                        <select>
+                            <option>All Status</option>
+                            <option>Pending</option>
+                            <option>Submitted</option>
+                            <option>Graded</option>
+                        </select>
+                    </div>
+
+                    <div class="assignment-list">
+                        <div class="assignment-card">
+                            <div class="assignment-header">
+                                <h3>Data Structures Assignment #1</h3>
+                                <span class="badge badge-warning">Pending</span>
+                            </div>
+                            <p class="assignment-desc">Implement basic data structures like stacks, queues, and linked lists in C++.</p>
+                            <div class="assignment-meta">
+                                <span><i class="fas fa-calendar"></i> Due: Dec 15, 2025</span>
+                                <span><i class="fas fa-file"></i> 3 Files Required</span>
+                                <span><i class="fas fa-weight-hanging"></i> Weight: 15%</span>
+                            </div>
+                            <div class="assignment-actions">
+                                <button class="btn-primary"><i class="fas fa-upload"></i> Submit</button>
+                                <button class="btn-secondary"><i class="fas fa-info-circle"></i> Details</button>
+                            </div>
+                        </div>
+
+                        <div class="assignment-card">
+                            <div class="assignment-header">
+                                <h3>Algorithms Project</h3>
+                                <span class="badge badge-success">Submitted</span>
+                            </div>
+                            <p class="assignment-desc">Design and analyze algorithms for sorting and searching with complexity analysis.</p>
+                            <div class="assignment-meta">
+                                <span><i class="fas fa-calendar"></i> Due: Dec 10, 2025</span>
+                                <span><i class="fas fa-file"></i> 5 Files Required</span>
+                                <span><i class="fas fa-weight-hanging"></i> Weight: 25%</span>
+                            </div>
+                            <div class="assignment-actions">
+                                <button disabled><i class="fas fa-check"></i> Submitted</button>
+                                <button class="btn-secondary"><i class="fas fa-info-circle"></i> Details</button>
+                            </div>
+                        </div>
+
+                        <div class="assignment-card">
+                            <div class="assignment-header">
+                                <h3>Database Systems Lab</h3>
+                                <span class="badge badge-danger">Overdue</span>
+                            </div>
+                            <p class="assignment-desc">Create ER diagrams and SQL queries for a university database system.</p>
+                            <div class="assignment-meta">
+                                <span><i class="fas fa-calendar"></i> Due: Nov 30, 2025</span>
+                                <span><i class="fas fa-file"></i> 2 Files Required</span>
+                                <span><i class="fas fa-weight-hanging"></i> Weight: 20%</span>
+                            </div>
+                            <div class="assignment-actions">
+                                <button class="btn-primary"><i class="fas fa-upload"></i> Submit Late</button>
+                                <button class="btn-secondary"><i class="fas fa-info-circle"></i> Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Initialize assignments page
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+        });
+    </script>
+</body>
+</html>
